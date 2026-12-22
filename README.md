@@ -8,6 +8,14 @@ A murmuration is a flock of starlings that moves as one. A murmur is a quiet voi
 
 **Everything here is fake.** The firm, the clients, the money and the outside tools are all made up. Nothing connects to a real system. This is not financial, tax or legal advice.
 
+## See it on the phone
+
+The advisor does not have to open a page. Each question buzzes their phone. They tap, or they type.
+
+<img src="docs/phone.gif" width="390" alt="A phone buzzes: Send Alder the agenda? The advisor taps Send. The next question is an address change. The advisor types “Sign it”, reads the answer, and types “Confirm”.">
+
+The phone is fake too: it is a page on your computer. It sends no real texts or alerts.
+
 ## Try it
 
 You need Node 22.18 or newer. The demo needs no API key and makes no paid calls.
@@ -24,7 +32,8 @@ The screen opens at 8 AM on a fake day. The agents already worked overnight.
 1. You are the advisor. Read the first card, then click **Send**.
 2. Next to the Alder meeting, click **Play**. The agents read the notes and draft the follow-up.
 3. Switch to **Paraplanner** at the top right. The first card is a trap.
-4. Click the microphone, or type: “Sign it.” Then: “Confirm.”
+4. Click the phone at the top right. The two screens stay in step: sign on one, and the other one moves on.
+5. Click the microphone, or type: “Sign it.” Then: “Confirm.”
 
 ## Who uses it
 
@@ -89,7 +98,7 @@ workflows/   meeting prep, follow-up, service requests, onboarding, watcher
 src/         agent runner, gate, checks, release and log
 mocks/       CRM, custodian, planning, tax, note taker, vault and email
 voice/       turns a sentence into one step
-web/         review screen
+web/         the computer screen and the phone
 data/        the fake firm
 audit/       action logs (not in git)
 tests/

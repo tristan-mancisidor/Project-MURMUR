@@ -36,7 +36,7 @@ if (import.meta.main) {
   // The tests hold made-up bad values on purpose. Only private words matter there.
   const isScrubTest = (f: string) => f === 'tests/scrub.test.ts'
   const files = git('ls-files', '--cached', '--others', '--exclude-standard').split('\n').filter(Boolean)
-  for (const f of files) if (!isScrubTest(f) && !/\.(png|woff2)$/.test(f)) lines(f, readFileSync(f, 'utf8'))
+  for (const f of files) if (!isScrubTest(f) && !/\.(png|gif|woff2)$/.test(f)) lines(f, readFileSync(f, 'utf8'))
   const commits = git('rev-list', '--all').split('\n').filter(Boolean)
   for (const c of commits) lines(`commit ${c.slice(0, 7)}`, git('show', '--format=%an%n%ae%n%cn%n%ce%n%B', c, '--', '.', ':!tests/scrub.test.ts'))
   if (!terms.length) console.log('Note: no .scrub-terms file, so private words were not checked.')

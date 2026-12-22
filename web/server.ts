@@ -15,9 +15,10 @@ import { dayAndTime, queueFor } from '../workflows/queue.ts'
 import { answerSuggestion } from '../workflows/watch.ts'
 
 const page = readFileSync(new URL('./index.html', import.meta.url))
+const phone = readFileSync(new URL('./phone.html', import.meta.url))
 /** The only other files this server gives out. */
 const FILES: Record<string, string> = {
-  '/flock.js': 'text/javascript; charset=utf-8', '/fonts/newsreader.woff2': 'font/woff2', '/fonts/hanken-grotesk.woff2': 'font/woff2',
+  '/theme.css': 'text/css; charset=utf-8', '/flock.js': 'text/javascript; charset=utf-8', '/fonts/newsreader.woff2': 'font/woff2', '/fonts/hanken-grotesk.woff2': 'font/woff2',
 }
 const MAX_BODY = 10_000
 
@@ -62,6 +63,7 @@ export function createApp(world: World) {
     suggestion: (b, role) => answerSuggestion(world, text(b, 'id'), b.accept === true, role),
   }
 
+  const HTML = { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" }
   return createServer(async (req, res) => {
     const send = (code: number, body: unknown) => res.writeHead(code, { 'content-type': 'application/json' }).end(JSON.stringify(body ?? {}))
     // Only this computer's own page may talk to the server. This stops other websites open in the same browser.
@@ -69,7 +71,8 @@ export function createApp(world: World) {
     const url = new URL(req.url ?? '/', 'http://localhost')
     try {
       if (req.method === 'GET' && url.pathname === '/')
-        return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" }).end(page)
+        return res.writeHead(200, HTML).end(page)
+      if (req.method === 'GET' && url.pathname === '/phone') return res.writeHead(200, HTML).end(phone)
       if (req.method === 'GET' && Object.hasOwn(FILES, url.pathname))
         return res.writeHead(200, { 'content-type': FILES[url.pathname]! }).end(readFileSync(new URL(`.${url.pathname}`, import.meta.url)))
       if (req.method === 'GET' && url.pathname === '/api/state') return send(200, view(world, roleOf(url.searchParams.get('role'))))

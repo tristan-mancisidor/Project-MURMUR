@@ -21,7 +21,7 @@ const call = (method: string, path: string, body?: unknown, headers: Record<stri
   })
 
 test('page and one full sign-off work over HTTP', async () => {
-  for (const path of ['/', '/flock.js', '/fonts/newsreader.woff2', '/fonts/hanken-grotesk.woff2']) assert.equal((await call('GET', path)).code, 200)
+  for (const path of ['/', '/phone', '/theme.css', '/flock.js', '/fonts/newsreader.woff2', '/fonts/hanken-grotesk.woff2']) assert.equal((await call('GET', path)).code, 200)
   assert.equal((await call('GET', '/fonts/newsreader-LICENSE.txt')).code, 404)
   assert.equal((await call('POST', '/api/start', { role: 'paraplanner', kind: 'prep', ref: 'M-1' })).code, 200)
   for (const role of ['paraplanner', 'advisor']) assert.equal((await call('POST', '/api/approve', { role, id: 'PREP-M-1', version: 1 })).code, 200)

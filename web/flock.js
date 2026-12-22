@@ -1,7 +1,7 @@
 // A small flock of birds behind the greeting. It drifts when all is quiet, circles while the agents work,
 // and sweeps away when a person signs. It is decoration only: screen readers skip it.
-const COUNT = innerWidth < 600 ? 420 : 1000
 const canvas = document.getElementById('flock')
+const COUNT = canvas.clientWidth < 600 ? 420 : 1000
 const ctx = canvas.getContext('2d')
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 let w = 0, h = 0, mood = 'drift', sweep = 0, colors = ['#000', '#000'], last = 0

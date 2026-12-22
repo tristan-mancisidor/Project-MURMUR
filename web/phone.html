@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmur on the phone</title>
+<link rel="stylesheet" href="/theme.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--ink);font:18px/1.42 Hanken,system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center}
+p,h1,ul,ol{margin:0;padding:0}ul{list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.phone{width:390px;height:min(800px,calc(100dvh - 32px));background:var(--paper);border-radius:54px;border:11px solid #2a2520;box-shadow:0 30px 80px #5b402638;overflow:hidden;position:relative}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform .5s var(--ease),opacity .35s}
+#lock{align-items:center;padding:74px 14px 0}
+#flock{position:absolute;left:0;top:235px;width:100%;height:170px;pointer-events:none}
+#clock{font:300 92px/1 var(--serif);letter-spacing:-.04em}#date{font-size:20px;color:var(--soft)}
+#note{margin-top:auto;margin-bottom:84px;width:100%;text-align:left;background:var(--sheet);border-radius:24px;padding:16px 20px;box-shadow:0 10px 34px var(--shade);animation:buzz .7s .7s var(--ease) both}
+#note b{display:flex;justify-content:space-between;font-weight:550;color:var(--clay);font-size:16px}#note b span{color:var(--soft);font-weight:400}#note p{font:400 25px/1.2 var(--serif);margin-top:3px}
+@keyframes buzz{0%{opacity:0;transform:translateY(50px)}55%{opacity:1;transform:translateY(-5px)}70%{transform:translateX(-4px)}80%{transform:translateX(4px)}90%{transform:translateX(-2px)}100%{transform:none}}
+.open #lock{transform:translateY(-100%)}#chat{transform:translateY(40px);opacity:0;visibility:hidden}.open #chat{transform:none;opacity:1;visibility:visible}
+#chat header{padding:30px 20px 10px;text-align:center;font:500 23px/1.2 var(--serif);border-bottom:1px solid var(--line)}
+#talk{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+#talk>*{animation:in .4s var(--ease) both;max-width:88%}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.them{align-self:flex-start;background:var(--sheet);border-radius:22px 22px 22px 7px;padding:12px 17px;box-shadow:0 1px 3px var(--shade)}
+.me{align-self:flex-end;background:var(--btn);color:var(--onBtn);border-radius:22px 22px 7px 22px;padding:9px 17px}
+.ask small{color:var(--clay);font-weight:550;font-size:16px}.ask h1{font:400 30px/1.12 var(--serif);letter-spacing:-.015em;margin:1px 0 8px}
+.ask li{padding:6px 0;border-top:1px solid var(--line)}
+.mail b{font-weight:600}.mail ol{padding-left:22px;margin:6px 0}
+.picks{display:flex;gap:7px;flex-wrap:wrap;max-width:100%!important;margin:2px 0 8px}
+.picks button{background:var(--deep);border-radius:15px;padding:11px 18px}.picks .go{background:var(--btn);color:var(--onBtn);font-weight:550;padding-inline:26px}
+.picks button:disabled{opacity:.5}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--soft);margin-right:4px;animation:dot .9s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes dot{to{opacity:.2;transform:translateY(-3px)}}
+form{display:flex;gap:6px;margin:8px 12px 20px;background:var(--sheet);border:1px solid var(--line);border-radius:22px;padding:5px}
+form input{flex:1;min-width:0;border:0;background:none;outline:0;padding:7px 13px}form input:focus-visible{outline:0}form:focus-within{border-color:var(--soft)}form button{width:40px;height:40px;border-radius:16px;background:var(--btn);color:var(--onBtn);font-size:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:440px){.phone{width:100vw;height:100dvh;border:0;border-radius:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+<main class="phone" id="phone">
+  <section class="screen" id="lock" aria-label="Lock screen">
+    <p id="date"></p><p id="clock">8:00</p>
+    <canvas id="flock" aria-hidden="true"></canvas>
+  </section>
+  <section class="screen" id="chat" aria-label="Chat with Murmur">
+    <header>Murmur</header>
+    <div id="talk" role="log" aria-live="polite"></div>
+    <form id="form"><label class="sr" for="text">Message</label><input id="text" placeholder="Message" autocomplete="off"><button aria-label="Send message">↑</button></form>
+  </section>
+</main>
+<script type="module">
+import { flock } from '/flock.js'
+document.documentElement.toggleAttribute('data-dark', Boolean(localStorage.getItem('murmur-dark')))
+flock.recolor()
+const $ = (id) => document.getElementById(id)
+const role = 'advisor'
+let state, busy = false
+/** The question that waits for an answer now, and the ones put off. */
+let asking = null
+const later = new Set()
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+const key = (c) => c.id + (c.work?.version ?? '')
+
+// All text goes in as text nodes, never as HTML.
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag)
+  for (const [k, v] of Object.entries(props)) k === 'on' ? n.addEventListener('click', v) : n.setAttribute(k, v)
+  n.append(...kids.flat())
+  return n
+}
+function put(node) { $('talk').append(node); $('talk').scrollTop = $('talk').scrollHeight; return node }
+const them = (t) => put(el('div', { class: 'them' }, t))
+const me = (t) => put(el('div', { class: 'me' }, t))
+const clearPicks = () => document.querySelectorAll('.picks').forEach((n) => n.remove())
+const picks = (list) => { clearPicks(); put(el('div', { class: 'picks' }, list.map(([label, fn], i) => el('button', { ...(i === 0 && { class: 'go' }), on: () => { if (!busy) fn() } }, label)))) }
+
+const getState = async () => { state = await (await fetch('/api/state?role=' + role)).json() }
+async function post(name, body) {
+  const r = await fetch('/api/' + name, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, role }) })
+  const out = await r.json()
+  if (!r.ok) throw new Error(out.error)
+  return out
+}
+/** Shows typing dots while a job runs, then the answer. The caller clears `busy` after it asks the next question. */
+async function answer(job) {
+  busy = true; clearPicks()
+  const dots = put(el('div', { class: 'them dots' }, el('i'), el('i'), el('i')))
+  let text
+  try { [text] = await Promise.all([job(), wait(650)]) } catch (e) { text = e.message || 'The server is not running.' }
+  await getState().catch(() => {})
+  dots.remove(); them(text)
+}
+
+const nextCard = () => state.queue.find((c) => !later.has(c.id))
+async function askNext() {
+  const c = nextCard()
+  asking = c ? key(c) : null
+  if (!c) {
+    const put_off = state.queue.length
+    them(put_off ? `That is all. ${put_off} for later.` : 'All done.')
+    if (put_off) picks([['Show me', () => { later.clear(); clearPicks(); askNext() }]])
+    return
+  }
+  put(el('div', { class: 'them ask' }, el('small', {}, c.label), el('h1', {}, c.question), c.points.length ? el('ul', {}, c.points.map((p) => el('li', {}, p))) : ''))
+  offer(c)
+}
+function offer(c) {
+  const put_off = ['Later', () => { me('Later'); later.add(c.id); askNext() }]
+  if (c.type === 'suggestion') return picks([['Yes', () => reply(c, 'Yes', () => post('suggestion', { id: c.id, accept: true }).then(() => 'Added.'))], ['No', () => reply(c, 'No', () => post('suggestion', { id: c.id, accept: false }).then(() => 'Okay.'))]])
+  picks([[c.button, () => reply(c, c.button, () => post('approve', { id: c.work.id, version: c.work.version }).then(() => 'Done.'))], put_off, ['Details', () => details(c)]])
+}
+async function reply(c, said, job) {
+  me(said)
+  await answer(job)
+  await wait(500)
+  askNext()
+  busy = false
+}
+function details(c) {
+  const w = state.work.find((x) => x.id === c.work.id)
+  me('Details')
+  put(el('div', { class: 'them mail' }, el('b', {}, w.letter.subject), el('ol', {}, w.letter.lines.map((l) => el('li', {}, l.text))), el('p', {}, w.letter.closing)))
+  them(`Then: ${w.steps.join('. ')}.`)
+  offer(c)
+}
+
+$('form').onsubmit = async (e) => {
+  e.preventDefault()
+  const text = $('text').value.trim()
+  if (!text || busy) return
+  $('text').value = ''; me(text)
+  const c = state.queue.find((x) => key(x) === asking)
+  await answer(() => post('say', { text, ...(c?.work && { onScreen: c.work.id }) }).then((r) => r.say))
+  // The question is still open: offer the buttons again. If the words answered it, go on.
+  const still = state.queue.find((x) => key(x) === asking)
+  if (still) offer(still); else { await wait(500); askNext() }
+  busy = false
+}
+
+function notify() {
+  $('note')?.remove()
+  const c = nextCard()
+  if (c) $('lock').append(el('button', { id: 'note', on: open }, el('b', {}, 'Murmur', el('span', {}, 'now')), el('p', {}, c.question)))
+}
+function open() {
+  $('phone').classList.add('open')
+  setTimeout(() => { askNext(); flock.work(false) }, 450)
+}
+const isOpen = () => $('phone').classList.contains('open')
+
+await getState()
+$('date').textContent = new Date(state.today + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+notify()
+if (!$('note')) $('lock').append(el('button', { id: 'note', on: open }, el('b', {}, 'Murmur'), el('p', {}, 'Nothing needs you')))
+// Work signed on the computer shows up here, and the other way round.
+setInterval(async () => {
+  if (busy || document.hidden) return
+  const before = nextCard()?.id
+  await getState().catch(() => {})
+  if (busy) return
+  if (!isOpen()) { if (nextCard()?.id !== before) notify(); return }
+  if (asking && !state.queue.some((c) => key(c) === asking)) { clearPicks(); them('That one changed on the computer.'); askNext() }
+  else if (!asking && nextCard()) { clearPicks(); askNext() }
+}, 2500)
+</script>
+</html>

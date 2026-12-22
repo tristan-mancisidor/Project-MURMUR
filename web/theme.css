@@ -1,0 +1,6 @@
+/* Fonts and colors, shared by the computer screen and the phone. */
+@font-face{font-family:Newsreader;src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Hanken;src:url(/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--paper:#f6f1e7;--sheet:#fffdf8;--deep:#ece4d5;--ink:#2a2520;--soft:#716659;--line:#e4dacb;--clay:#b9522f;--btn:#2a2520;--onBtn:#fbf7ef;--shade:#5b40260f;
+ --serif:Newsreader,Georgia,serif;--ease:cubic-bezier(.2,.75,.25,1)}
+:root[data-dark]{color-scheme:dark;--paper:#231f1b;--sheet:#2e2923;--deep:#3a332b;--ink:#f3ebde;--soft:#b3a695;--line:#433b32;--clay:#e58a64;--btn:#f3ebde;--onBtn:#2a2520;--shade:#00000030}
