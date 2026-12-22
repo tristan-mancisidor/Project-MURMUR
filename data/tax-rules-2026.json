@@ -1,0 +1,12 @@
+{
+  "sources": {
+    "brackets": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+    "uniformLifetimeTable": "https://www.financewonk.com/references/rmd-tables/print"
+  },
+  "brackets": {
+    "single": [[10, 0], [12, 12400], [22, 50400], [24, 105700], [32, 201775], [35, 256225], [37, 640600]],
+    "joint": [[10, 0], [12, 24800], [22, 100800], [24, 211400], [32, 403550], [35, 512450], [37, 768700]]
+  },
+  "rmdStartAge": 73,
+  "uniformLifetime": { "73": 26.5, "74": 25.5, "75": 24.6, "76": 23.7, "77": 22.9, "78": 22.0, "79": 21.1, "80": 20.2, "81": 19.4, "82": 18.5, "83": 17.7, "84": 16.8, "85": 16.0 }
+}

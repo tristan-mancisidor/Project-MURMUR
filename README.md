@@ -1,0 +1,91 @@
+# Project MURMUR
+
+A proof of concept. Teams of agents do the clicking at a wealth management firm. People review and sign.
+
+A murmuration is a flock of starlings that moves as one. A murmur is a quiet voice. This project has both: a swarm, and a way to talk to it.
+
+![The review screen with an open client follow-up](docs/screen.png)
+
+**Everything here is fake.** The firm, the clients, the money and the outside tools are all made up. Nothing connects to a real system. This is not financial, tax or legal advice.
+
+## Try it
+
+You need Node 22.18 or newer. The demo needs no API key and makes no paid calls.
+
+```sh
+npm install
+npm start        # review screen at http://localhost:4173
+npm run demo     # the whole day in the terminal
+npm test
+```
+
+On the review screen, try this:
+
+1. Type or say: “Prepare the Alder meeting.”
+2. Sign as the paraplanner. Switch to the advisor at the top right, and sign again.
+3. Click **Play meeting**. Then say: “Draft the follow-up for today’s review.”
+4. Click **Start all client requests**. One of them is a trap.
+
+## What the agents do
+
+| Workflow | What happens |
+| --- | --- |
+| Meeting prep | Four agents read the CRM, the accounts, the plan and the tax projection at the same time. A writer drafts the agenda. |
+| After the meeting | Agents read the notes, try the plan changes in the planning tool, and draft a client report, an email, tasks and new requests. |
+| Client service | Each open request gets its own clerk, all at once: address, beneficiaries, required withdrawals, gifts and money moves. |
+| New clients | An agent gathers the paperwork and fills each account form. |
+| Proactive | A watcher writes the morning brief. It suggests tasks for deadlines, big deposits, missing forms and birthdays. |
+| Voice | Ask, start, edit and sign by voice. Signing needs a read-back and the word “confirm”. |
+
+```mermaid
+flowchart LR
+  W[Watcher] -->|suggests| P1
+  L[Lead agent] --> R[Helper agents<br/>at the same time]
+  R --> D[Writers]
+  D --> C[Tester, reviewer,<br/>compliance]
+  C -->|problem| D
+  C -->|clean| P1[Paraplanner signs]
+  C -->|cannot fix| H[Stops for a person]
+  P1 --> P2[Advisor signs]
+  P2 --> G{{Gate}}
+  G --> T[Custodian, plan, vault,<br/>note taker, email]
+```
+
+## What keeps it safe
+
+- **The tools hold the lock, not the agents.** Each tool that changes something outside asks the gate for two sign-offs. An agent that skips the gate gets a refusal.
+- **A sign-off fits one exact version.** Change one word, and both people must sign again.
+- **No number without a source.** Each number carries the record it came from. The tester reads that record again and redoes the math, before review and again before release.
+- **The writer cannot leak a private note without a check.** The writers are not told which findings are private. The reviewer knows, and blocks them.
+- **Each agent has a short tool list.** It is in the agent’s file in [`agents/`](agents). The runtime enforces it. Only leads can change anything.
+- **Money to an unknown bank stops.** It waits until a person says they called the client.
+- **Each step is logged.** Entries are chained by hash, so a changed entry shows. Someone who can rewrite the whole file could still rebuild the chain.
+
+## What is real and what is not
+
+| Real | Not real |
+| --- | --- |
+| The workflow, checks, sign-off gate, tool limits and log | The firm, clients, accounts and meeting notes |
+| Agents that run at the same time, each with its own tools | An AI model. **The agents run on plain rules today**, so each run is free and gives the same answer |
+| 2026 federal tax brackets and the required withdrawal table ([sources](data/tax-rules-2026.json)) | The planning model. It is a toy simulation with made-up returns |
+| Voice, through your browser | Logins. You choose your role with a button |
+
+The writers and the note reader are the first places where a model would help. The gate and the checks do not care who wrote the draft, so they would stay the same.
+
+Some browsers send microphone audio to their maker to turn it into text. Use the text box if you do not want that.
+
+## Where things are
+
+```
+agents/      one file per agent: its job and its tool list
+workflows/   meeting prep, follow-up, service requests, onboarding, watcher
+src/         agent runner, gate, checks, release and log
+mocks/       CRM, custodian, planning, tax, note taker, vault and email
+voice/       turns a sentence into one step
+web/         review screen
+data/        the fake firm
+audit/       action logs (not in git)
+tests/
+```
+
+The planning and tax mocks copy the general style of tools that advisors use, such as eMoney, RightCapital and Holistiplan. This project has no link to those companies.

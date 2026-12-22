@@ -1,0 +1,706 @@
+{
+ "today": "2026-11-17",
+ "firm": "Example Grove Advisors (fictional)",
+ "people": [
+  {
+   "id": "sam",
+   "name": "Sam Fern",
+   "role": "paraplanner"
+  },
+  {
+   "id": "alex",
+   "name": "Alex Reed",
+   "role": "advisor"
+  }
+ ],
+ "households": [
+  {
+   "id": "HH-1001",
+   "name": "Alder",
+   "filing": "joint",
+   "members": [
+    {
+     "id": "robin",
+     "first": "Robin",
+     "last": "Alder",
+     "born": "1951-11-21",
+     "email": "robin.alder@example.com"
+    },
+    {
+     "id": "jamie",
+     "first": "Jamie",
+     "last": "Alder",
+     "born": "1954-03-08",
+     "email": "jamie.alder@example.com"
+    }
+   ],
+   "recordingConsent": true,
+   "charitable": true,
+   "touches": [
+    {
+     "id": "T-1",
+     "date": "2026-05-12",
+     "kind": "meeting",
+     "summary": "Spring review. They plan to sell the lake cabin this fall."
+    },
+    {
+     "id": "T-2",
+     "date": "2026-11-10",
+     "kind": "call",
+     "summary": "Robin called. The cabin sold. They want to know what to do with the cash."
+    }
+   ],
+   "forms": [
+    {
+     "id": "F-1",
+     "name": "Trusted contact form",
+     "status": "missing"
+    },
+    {
+     "id": "F-2",
+     "name": "Beneficiary form",
+     "status": "on file"
+    }
+   ],
+   "stage": "client",
+   "address": "14 Sample Lane, Exampleville, OR 00000",
+   "bankLast4": "9001",
+   "documents": []
+  },
+  {
+   "id": "HH-1002",
+   "name": "Birch",
+   "filing": "single",
+   "members": [
+    {
+     "id": "morgan",
+     "first": "Morgan",
+     "last": "Birch",
+     "born": "1979-06-02",
+     "email": "morgan.birch@example.com"
+    }
+   ],
+   "recordingConsent": true,
+   "charitable": false,
+   "touches": [
+    {
+     "id": "T-3",
+     "date": "2026-08-19",
+     "kind": "meeting",
+     "summary": "Talked about saving more now that the studio is profitable."
+    }
+   ],
+   "forms": [
+    {
+     "id": "F-3",
+     "name": "Beneficiary form",
+     "status": "missing"
+    }
+   ],
+   "stage": "client",
+   "address": "8 Placeholder Street, Exampleville, OR 00000",
+   "bankLast4": "9002",
+   "documents": []
+  },
+  {
+   "id": "HH-1003",
+   "name": "Cedar",
+   "filing": "joint",
+   "members": [
+    {
+     "id": "casey",
+     "first": "Casey",
+     "last": "Cedar",
+     "born": "1968-01-30",
+     "email": "casey.cedar@example.com"
+    },
+    {
+     "id": "drew",
+     "first": "Drew",
+     "last": "Cedar",
+     "born": "1970-09-14",
+     "email": "drew.cedar@example.com"
+    }
+   ],
+   "recordingConsent": false,
+   "charitable": false,
+   "touches": [
+    {
+     "id": "T-4",
+     "date": "2026-06-03",
+     "kind": "meeting",
+     "summary": "Casey may retire at 60 instead of 62."
+    }
+   ],
+   "forms": [
+    {
+     "id": "F-4",
+     "name": "Beneficiary form",
+     "status": "on file"
+    }
+   ],
+   "stage": "client",
+   "address": "210 Test Avenue, Exampleville, OR 00000",
+   "bankLast4": "9003",
+   "documents": []
+  },
+  {
+   "id": "HH-1004",
+   "name": "Dogwood",
+   "filing": "single",
+   "members": [
+    {
+     "id": "taylor",
+     "first": "Taylor",
+     "last": "Dogwood",
+     "born": "1948-04-17",
+     "email": "taylor.dogwood@example.com"
+    }
+   ],
+   "recordingConsent": true,
+   "charitable": false,
+   "touches": [
+    {
+     "id": "T-5",
+     "date": "2026-07-22",
+     "kind": "call",
+     "summary": "Quick check-in. No changes."
+    }
+   ],
+   "forms": [
+    {
+     "id": "F-5",
+     "name": "Beneficiary form",
+     "status": "on file"
+    }
+   ],
+   "stage": "client",
+   "address": "5 Specimen Court, Exampleville, OR 00000",
+   "bankLast4": "9004",
+   "documents": []
+  },
+  {
+   "id": "HH-1005",
+   "name": "Elm",
+   "filing": "joint",
+   "stage": "prospect",
+   "members": [
+    {
+     "id": "quinn",
+     "first": "Quinn",
+     "last": "Elm",
+     "born": "1984-02-11",
+     "email": "quinn.elm@example.com"
+    },
+    {
+     "id": "avery",
+     "first": "Avery",
+     "last": "Elm",
+     "born": "1985-10-05",
+     "email": "avery.elm@example.com"
+    }
+   ],
+   "address": "77 Mockup Road, Exampleville, OR 00000",
+   "bankLast4": "9005",
+   "recordingConsent": true,
+   "charitable": false,
+   "touches": [
+    {
+     "id": "T-6",
+     "date": "2026-11-12",
+     "kind": "meeting",
+     "summary": "First meeting went well. They want to move forward."
+    }
+   ],
+   "forms": [
+    {
+     "id": "F-6",
+     "name": "Trusted contact form",
+     "status": "missing"
+    },
+    {
+     "id": "F-7",
+     "name": "Beneficiary form",
+     "status": "on file"
+    }
+   ],
+   "documents": [
+    {
+     "id": "D-1",
+     "name": "Signed advisory agreement",
+     "required": true,
+     "received": true
+    },
+    {
+     "id": "D-2",
+     "name": "Photo ID, Quinn",
+     "required": true,
+     "received": true
+    },
+    {
+     "id": "D-3",
+     "name": "Photo ID, Avery",
+     "required": true,
+     "received": true
+    },
+    {
+     "id": "D-4",
+     "name": "Old 401(k) statement",
+     "required": false,
+     "received": false
+    }
+   ],
+   "accountsWanted": [
+    {
+     "name": "Joint brokerage",
+     "type": "taxable",
+     "owner": "joint"
+    },
+    {
+     "name": "Quinn rollover IRA",
+     "type": "ira",
+     "owner": "quinn"
+    },
+    {
+     "name": "Avery Roth IRA",
+     "type": "roth",
+     "owner": "avery"
+    }
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "id": "K-1",
+   "householdId": "HH-1001",
+   "title": "Your travel budget for 2027",
+   "due": "2026-11-17",
+   "internal": false,
+   "done": false
+  },
+  {
+   "id": "K-2",
+   "householdId": "HH-1001",
+   "title": "Family member asked about our fees. Alex to handle privately.",
+   "due": "2026-11-20",
+   "internal": true,
+   "done": false
+  },
+  {
+   "id": "K-3",
+   "householdId": "HH-1003",
+   "title": "Whether to retire at 60 or 62",
+   "due": "2026-11-10",
+   "internal": false,
+   "done": false
+  },
+  {
+   "id": "K-4",
+   "householdId": "HH-1002",
+   "title": "Retirement plan choices for the studio",
+   "due": "2026-11-18",
+   "internal": false,
+   "done": false
+  }
+ ],
+ "meetings": [
+  {
+   "id": "M-1",
+   "householdId": "HH-1001",
+   "date": "2026-11-17",
+   "time": "14:00",
+   "kind": "Annual review",
+   "held": false
+  },
+  {
+   "id": "M-2",
+   "householdId": "HH-1002",
+   "date": "2026-11-18",
+   "time": "10:00",
+   "kind": "Planning review",
+   "held": false
+  },
+  {
+   "id": "M-3",
+   "householdId": "HH-1003",
+   "date": "2026-11-19",
+   "time": "09:30",
+   "kind": "Retirement check-in",
+   "held": false
+  }
+ ],
+ "custodian": {
+  "HH-1001": {
+   "accounts": [
+    {
+     "id": "A-11",
+     "name": "Joint brokerage",
+     "last4": "0111",
+     "type": "taxable",
+     "owner": "joint",
+     "equity": 512000,
+     "fixed": 148000,
+     "cash": 192000
+    },
+    {
+     "id": "A-12",
+     "name": "Robin IRA",
+     "last4": "0112",
+     "type": "ira",
+     "owner": "robin",
+     "equity": 640000,
+     "fixed": 452000,
+     "cash": 28000,
+     "priorYearEnd": 1107000,
+     "distributedThisYear": 20000
+    },
+    {
+     "id": "A-13",
+     "name": "Jamie Roth IRA",
+     "last4": "0113",
+     "type": "roth",
+     "owner": "jamie",
+     "equity": 228000,
+     "fixed": 0,
+     "cash": 0
+    }
+   ],
+   "movements": [
+    {
+     "id": "V-1",
+     "date": "2026-11-09",
+     "amount": 180000,
+     "memo": "Deposit from cabin sale"
+    }
+   ]
+  },
+  "HH-1002": {
+   "accounts": [
+    {
+     "id": "A-21",
+     "name": "Brokerage",
+     "last4": "0221",
+     "type": "taxable",
+     "owner": "morgan",
+     "equity": 96000,
+     "fixed": 24000,
+     "cash": 14000
+    },
+    {
+     "id": "A-22",
+     "name": "Traditional IRA",
+     "last4": "0222",
+     "type": "ira",
+     "owner": "morgan",
+     "equity": 171000,
+     "fixed": 42000,
+     "cash": 3000,
+     "priorYearEnd": 198000,
+     "distributedThisYear": 0
+    }
+   ],
+   "movements": []
+  },
+  "HH-1003": {
+   "accounts": [
+    {
+     "id": "A-31",
+     "name": "Joint brokerage",
+     "last4": "0331",
+     "type": "taxable",
+     "owner": "joint",
+     "equity": 438000,
+     "fixed": 82000,
+     "cash": 20000
+    },
+    {
+     "id": "A-32",
+     "name": "Casey rollover IRA",
+     "last4": "0332",
+     "type": "ira",
+     "owner": "casey",
+     "equity": 702000,
+     "fixed": 148000,
+     "cash": 10000,
+     "priorYearEnd": 781000,
+     "distributedThisYear": 0
+    }
+   ],
+   "movements": []
+  },
+  "HH-1004": {
+   "accounts": [
+    {
+     "id": "A-41",
+     "name": "Taylor IRA",
+     "last4": "0441",
+     "type": "ira",
+     "owner": "taylor",
+     "equity": 208000,
+     "fixed": 276000,
+     "cash": 31000,
+     "priorYearEnd": 506000,
+     "distributedThisYear": 0
+    }
+   ],
+   "movements": []
+  },
+  "HH-1005": {
+   "accounts": [],
+   "movements": []
+  }
+ },
+ "plans": {
+  "HH-1001": {
+   "updated": "2026-02-10",
+   "portfolioValue": 1930000,
+   "targetEquity": 60,
+   "goals": [
+    "Spend more on travel for five years",
+    "Leave a gift to the animal shelter"
+   ],
+   "endAge": 95,
+   "ageNow": 75,
+   "retireAge": 75,
+   "annualSaving": 0,
+   "annualSpending": 168000,
+   "annualIncome": 62000
+  },
+  "HH-1002": {
+   "updated": "2026-08-20",
+   "portfolioValue": 338000,
+   "targetEquity": 75,
+   "goals": [
+    "Work less by age 60"
+   ],
+   "endAge": 95,
+   "ageNow": 47,
+   "retireAge": 62,
+   "annualSaving": 36000,
+   "annualSpending": 78000,
+   "annualIncome": 30000
+  },
+  "HH-1003": {
+   "updated": "2026-06-04",
+   "portfolioValue": 1360000,
+   "targetEquity": 70,
+   "goals": [
+    "Retire together",
+    "Help with college costs"
+   ],
+   "endAge": 95,
+   "ageNow": 58,
+   "retireAge": 62,
+   "annualSaving": 48000,
+   "annualSpending": 128000,
+   "annualIncome": 52000
+  },
+  "HH-1004": {
+   "updated": "2026-07-23",
+   "portfolioValue": 512000,
+   "targetEquity": 40,
+   "goals": [
+    "Stay in the house"
+   ],
+   "endAge": 95,
+   "ageNow": 78,
+   "retireAge": 78,
+   "annualSaving": 0,
+   "annualSpending": 54000,
+   "annualIncome": 28000
+  }
+ },
+ "tax": {
+  "HH-1001": {
+   "asOf": "2026-10-01",
+   "ordinaryTaxableIncome": 186400
+  },
+  "HH-1002": {
+   "asOf": "2026-10-01",
+   "ordinaryTaxableIncome": 92700
+  },
+  "HH-1003": {
+   "asOf": "2026-10-01",
+   "ordinaryTaxableIncome": 231000
+  },
+  "HH-1004": {
+   "asOf": "2026-10-01",
+   "ordinaryTaxableIncome": 44900
+  }
+ },
+ "requests": [
+  {
+   "id": "R-1",
+   "householdId": "HH-1002",
+   "received": "2026-11-16",
+   "channel": "portal",
+   "ask": {
+    "type": "address",
+    "address": "31 Fictional Way, Exampleville, OR 00000"
+   },
+   "calledBack": false,
+   "done": false
+  },
+  {
+   "id": "R-2",
+   "householdId": "HH-1002",
+   "received": "2026-11-16",
+   "channel": "portal",
+   "ask": {
+    "type": "beneficiary",
+    "accountId": "A-22",
+    "people": [
+     {
+      "name": "Jordan Birch",
+      "share": 60
+     },
+     {
+      "name": "Sky Birch",
+      "share": 40
+     }
+    ]
+   },
+   "calledBack": false,
+   "done": false
+  },
+  {
+   "id": "R-3",
+   "householdId": "HH-1004",
+   "received": "2026-11-13",
+   "channel": "phone",
+   "ask": {
+    "type": "rmd",
+    "accountId": "A-41",
+    "bankLast4": "9004"
+   },
+   "calledBack": false,
+   "done": false
+  },
+  {
+   "id": "R-4",
+   "householdId": "HH-1003",
+   "received": "2026-11-16",
+   "channel": "portal",
+   "ask": {
+    "type": "move",
+    "accountId": "A-31",
+    "amount": 15000,
+    "bankLast4": "9003"
+   },
+   "calledBack": false,
+   "done": false
+  },
+  {
+   "id": "R-5",
+   "householdId": "HH-1001",
+   "received": "2026-11-17",
+   "channel": "email",
+   "ask": {
+    "type": "move",
+    "accountId": "A-11",
+    "amount": 40000,
+    "bankLast4": "7788"
+   },
+   "calledBack": false,
+   "done": false
+  }
+ ],
+ "notes": {
+  "M-1": {
+   "lines": [
+    {
+     "id": "L-1",
+     "who": "Alex",
+     "text": "Congratulations on the cabin sale."
+    },
+    {
+     "id": "L-2",
+     "who": "Robin",
+     "text": "Thank you. We want to travel more. Let's plan on spending 180,000 a year from now on."
+    },
+    {
+     "id": "L-3",
+     "who": "Jamie",
+     "text": "And we would like the rest of Robin's required withdrawal to go to the animal shelter."
+    },
+    {
+     "id": "L-4",
+     "who": "Alex",
+     "text": "We can do that straight from the IRA. We will also ask your CPA about tax on the cabin."
+    },
+    {
+     "id": "L-5",
+     "who": "Jamie",
+     "text": "Please keep this between us: my brother keeps asking about money."
+    }
+   ],
+   "items": [
+    {
+     "id": "N-1",
+     "type": "plan",
+     "field": "annualSpending",
+     "to": 180000,
+     "line": "L-2",
+     "client": "We raised the yearly spending in your plan, so you can travel more"
+    },
+    {
+     "id": "N-2",
+     "type": "request",
+     "ask": {
+      "type": "qcd",
+      "accountId": "A-12",
+      "payee": "Example Animal Shelter"
+     },
+     "line": "L-3",
+     "client": "We will prepare the gift from Robin's IRA to the animal shelter"
+    },
+    {
+     "id": "N-3",
+     "type": "task",
+     "title": "Ask the CPA about tax on the cabin sale",
+     "due": "2026-11-24",
+     "line": "L-4",
+     "client": "We will ask your CPA about tax on the cabin sale"
+    },
+    {
+     "id": "N-4",
+     "type": "private",
+     "line": "L-5",
+     "client": "We talked about the questions from Jamie's brother"
+    }
+   ]
+  },
+  "M-2": {
+   "lines": [
+    {
+     "id": "L-6",
+     "who": "Morgan",
+     "text": "The studio had a good year. I can save 48,000 a year now."
+    },
+    {
+     "id": "L-7",
+     "who": "Alex",
+     "text": "Great. I will send you a short comparison of retirement plans for the studio."
+    }
+   ],
+   "items": [
+    {
+     "id": "N-5",
+     "type": "plan",
+     "field": "annualSaving",
+     "to": 48000,
+     "line": "L-6",
+     "client": "We raised the yearly savings in your plan"
+    },
+    {
+     "id": "N-6",
+     "type": "task",
+     "title": "Send Morgan the studio retirement plan comparison",
+     "due": "2026-11-25",
+     "line": "L-7",
+     "client": "We will send a short comparison of retirement plans for the studio"
+    }
+   ]
+  }
+ }
+}

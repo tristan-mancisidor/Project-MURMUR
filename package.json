@@ -1,0 +1,21 @@
+{
+  "name": "project-murmur",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Proof of concept: agent teams prepare an RIA's client meetings. People review and approve.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.ts",
+    "start": "node web/server.ts",
+    "test": "node --test 'tests/*.test.ts'",
+    "typecheck": "tsc",
+    "scrub": "node scripts/scrub.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

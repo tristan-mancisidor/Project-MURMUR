@@ -1,0 +1,7 @@
+node_modules/
+audit/*.jsonl
+.env
+.env.*
+!.env.example
+.DS_Store
+.scrub-terms
