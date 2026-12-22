@@ -1,6 +1,8 @@
 # Project MURMUR
 
-A proof of concept. Teams of agents do the clicking at a wealth management firm. People review and sign.
+**A swarm of agents does a wealth firm’s busywork. People get the final say.**
+
+One question at a time, on your screen or your phone. This is a proof of concept with fake data, real guardrails and 1,000 birds.
 
 A murmuration is a flock of starlings that moves as one. A murmur is a quiet voice. This project has both: a swarm, and a way to talk to it.
 
