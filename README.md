@@ -107,3 +107,7 @@ tests/
 The planning and tax mocks copy the general style of tools that advisors use, such as eMoney, RightCapital and Holistiplan. This project has no link to those companies.
 
 The fonts are Newsreader and Hanken Grotesk. Both use the SIL Open Font License. Copies are in [`web/fonts/`](web/fonts).
+
+## License
+
+[MIT](LICENSE). The fonts keep their own license.

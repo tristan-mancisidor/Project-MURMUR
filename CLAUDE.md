@@ -5,7 +5,7 @@ Fake-data demo of agent teams at a wealth management firm. Read README.md first.
 ## Rules
 - Fake data only. Names are trees. Emails end in `@example.com`. Name no real firm or client.
 - No paid calls without the owner's yes.
-- Do not make the repo public without the owner's yes.
+- This repo is meant to be public. Never commit a real name, key, email, or path from your computer.
 - Before each commit, run `npm run typecheck && npm test && npm run scrub`. Keep private words in `.scrub-terms`, which git ignores.
 - Commit with a GitHub noreply email.
 

@@ -6,4 +6,3 @@
 - Send real phone alerts or chat messages. Today the phone is a page on the same computer.
 - Add logins, so that a role is more than a button.
 - Close CRM tasks when the work that covers them is released.
-- Choose a license before the repo goes public.

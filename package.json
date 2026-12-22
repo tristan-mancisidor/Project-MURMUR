@@ -2,6 +2,7 @@
   "name": "project-murmur",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Proof of concept: agent teams prepare an RIA's client meetings. People review and approve.",
   "engines": {
