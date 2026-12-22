@@ -24,6 +24,18 @@ test('the possible fraud is the paraplanner’s first card, and the advisor cann
   assert.ok(!queueFor(world, 'advisor').some((c) => c.id === 'REQ-R-5'))
 })
 
+test('every money card says the amount and where it goes, and uses few words', async () => {
+  const world = createWorld()
+  await overnight(world)
+  const cards = [...queueFor(world, 'advisor'), ...queueFor(world, 'paraplanner')]
+  const dogwood = cards.find((c) => c.id === 'REQ-R-3')!
+  assert.equal(dogwood.question, 'Send Dogwood $23,000?')
+  assert.equal(dogwood.points[0], 'To bank ending 9004')
+  const fraud = cards.find((c) => c.type === 'call')!
+  assert.deepEqual(fraud.points.slice(0, 2), ['Send Alder $40,000', 'New bank ending 7788'])
+  for (const c of cards) assert.ok(c.question.split(' ').length <= 6, c.question)
+})
+
 test('signed work leads to new drafts without anyone asking', async () => {
   const world = createWorld()
   await overnight(world)
@@ -33,7 +45,7 @@ test('signed work leads to new drafts without anyone asking', async () => {
   assert.ok(queueFor(world, 'paraplanner').some((c) => c.id === 'NOTES-M-1'))
   for (const role of ['paraplanner', 'advisor'] as const) await approve(world, 'NOTES-M-1', 1, role)
   await catchUp(world)
-  assert.ok(queueFor(world, 'paraplanner').some((c) => c.question.includes('Example Animal Shelter')))
+  assert.ok(queueFor(world, 'paraplanner').some((c) => c.points.includes('To Example Animal Shelter')))
 })
 
 test('“sign it” means the card on screen, and still needs confirm', async () => {

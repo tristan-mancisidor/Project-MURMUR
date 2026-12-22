@@ -14,9 +14,9 @@ const setup = async () => {
 
 test('signing takes a read-back and the word confirm', async () => {
   const { ask, status } = await setup()
-  assert.match(await ask('Approve the Alder packet.'), /Send the client email.*confirm/)
+  assert.match(await ask('Approve the Alder packet.'), /Email the client.*confirm/)
   assert.equal(status(), 'needs paraplanner')
-  assert.match(await ask('Confirm.'), /waits for the advisor/)
+  assert.match(await ask('Confirm.'), /advisor is next/)
   assert.equal(status(), 'needs advisor')
 })
 
@@ -51,5 +51,5 @@ test('it asks when two things fit, and logs every word', async () => {
   await handleRequest(world, 'R-1'); await handleRequest(world, 'R-2')
   assert.match(await ask('Approve the Birch request'), /Which one/)
   assert.ok(world.audit.entries.some((e) => e.kind === 'voice' && e.detail === 'Approve the Birch request'))
-  assert.match(await ask('Drop line 1 from the Alder packet'), /version 2/)
+  assert.match(await ask('Drop line 1 from the Alder packet'), /sign again/)
 })

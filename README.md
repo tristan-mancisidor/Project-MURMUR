@@ -4,7 +4,7 @@ A proof of concept. Teams of agents do the clicking at a wealth management firm.
 
 A murmuration is a flock of starlings that moves as one. A murmur is a quiet voice. This project has both: a swarm, and a way to talk to it.
 
-![The advisor’s screen. It asks one question: send the agenda for today at 2:00 PM?](docs/screen.png)
+![The advisor’s screen. It asks one question: Send Alder the agenda?](docs/screen.png)
 
 **Everything here is fake.** The firm, the clients, the money and the outside tools are all made up. Nothing connects to a real system. This is not financial, tax or legal advice.
 
@@ -21,10 +21,10 @@ npm test
 
 The screen opens at 8 AM on a fake day. The agents already worked overnight.
 
-1. You are the advisor. Read the first card, then click **Yes, send it**.
-2. Next to the Alder meeting, click **Play meeting**. The agents read the notes and draft the follow-up.
+1. You are the advisor. Read the first card, then click **Send**.
+2. Next to the Alder meeting, click **Play**. The agents read the notes and draft the follow-up.
 3. Switch to **Paraplanner** at the top right. The first card is a trap.
-4. Click **Talk**, or type: “Sign it.” Then: “Confirm.”
+4. Click the microphone, or type: “Sign it.” Then: “Confirm.”
 
 ## Who uses it
 
@@ -96,3 +96,5 @@ tests/
 ```
 
 The planning and tax mocks copy the general style of tools that advisors use, such as eMoney, RightCapital and Holistiplan. This project has no link to those companies.
+
+The fonts are Newsreader and Hanken Grotesk. Both use the SIL Open Font License. Copies are in [`web/fonts/`](web/fonts).

@@ -146,11 +146,11 @@ export const describe = (a: Action): string => {
   switch (a.do) {
     case 'custodian': return describeForm(a.form)
     case 'plan': return `Save ${a.changes.length} plan change${a.changes.length === 1 ? '' : 's'}`
-    case 'notetaker': return 'Add the AI note taker to the meeting'
-    case 'vault': return 'Share the report in the client vault'
-    case 'request': return `Open a client request: ${ASK_NAME[a.ask.type]}`
-    case 'task': return `Add a task: ${a.title}`
-    case 'email': return 'Send the client email'
+    case 'notetaker': return 'Book the AI note taker'
+    case 'vault': return 'Share the report'
+    case 'request': return `Start the ${ASK_NAME[a.ask.type]}`
+    case 'task': return `Task: ${a.title}`
+    case 'email': return 'Email the client'
   }
 }
 

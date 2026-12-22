@@ -8,14 +8,14 @@ const gatherPaperwork = (world: World, hid: string) => runAgent(world, 'paperwor
   const h = ctx.call('crm.getHousehold', hid)
   const accounts = h.accountsWanted ?? []
   const at = (path: string): Source => ({ tool: 'crm.getHousehold', id: hid, path })
-  const claim = (id: string, section: Claim['section'], text: string, source: Source, client?: string, short?: string): Claim =>
-    ({ id, agent: 'paperwork-clerk', section, text, figures: [], sources: [source], ...(client && { client }), ...(short && { short }) })
+  const claim = (id: string, section: Claim['section'], text: string, source: Source, client?: string): Claim =>
+    ({ id, agent: 'paperwork-clerk', section, text, figures: [], sources: [source], ...(client && { client }) })
   const claims = [
     ...h.documents.map((d) => claim(`doc-${d.id}`, d.received ? 'Snapshot' : 'Fix first',
       `${d.name}: ${d.received ? 'here' : d.required ? 'missing, and we need it' : 'missing, but it can wait'}.`, at(`documents.#${d.id}.received`),
-      d.received ? undefined : `${d.name}: please send it when you can`, d.received ? undefined : `Still missing: ${d.name}`)),
-    ...h.forms.filter((f) => f.status === 'missing').map((f) => claim(`form-${f.id}`, 'Fix first', `${f.name}: missing, but it can wait.`, at(`forms.#${f.id}.status`), `${f.name}: please sign it when you can`, `Still missing: ${f.name}`)),
-    ...accounts.map((a, i) => claim(`open-${i + 1}`, 'Request', `Open: ${a.name}.`, at(`accountsWanted.${i}.name`), `Your ${a.name} is open`, a.name)),
+      d.received ? undefined : `${d.name}: please send it when you can`)),
+    ...h.forms.filter((f) => f.status === 'missing').map((f) => claim(`form-${f.id}`, 'Fix first', `${f.name}: missing, but it can wait.`, at(`forms.#${f.id}.status`), `${f.name}: please sign it when you can`)),
+    ...accounts.map((a, i) => claim(`open-${i + 1}`, 'Request', `Open: ${a.name}.`, at(`accountsWanted.${i}.name`), `Your ${a.name} is open`)),
   ]
   const missing = [...h.documents.filter((d) => !d.received), ...h.forms.filter((f) => f.status === 'missing')].map((x) => x.name)
   return { household: h, accounts, claims, missing }

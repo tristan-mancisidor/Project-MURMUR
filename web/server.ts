@@ -5,24 +5,27 @@ import { draftMail } from '../mocks/outbox.ts'
 import { firstBrokenEntry } from '../src/audit.ts'
 import { approve, describe, editLetter } from '../src/lifecycle.ts'
 import type { Role } from '../src/types.ts'
-import { niceDate, niceTime } from '../src/util.ts'
 import { createWorld, type World } from '../src/world.ts'
 import { Assistant } from '../voice/assistant.ts'
 import { start } from '../workflows/index.ts'
 import { holdMeeting } from '../workflows/meeting-followup.ts'
 import { confirmCallBack, runServiceSwarm } from '../workflows/service-requests.ts'
 import { catchUp, overnight } from '../workflows/catch-up.ts'
-import { queueFor } from '../workflows/queue.ts'
-import { answerSuggestion, morningBrief } from '../workflows/watch.ts'
+import { dayAndTime, queueFor } from '../workflows/queue.ts'
+import { answerSuggestion } from '../workflows/watch.ts'
 
 const page = readFileSync(new URL('./index.html', import.meta.url))
+/** The only other files this server gives out. */
+const FILES: Record<string, string> = {
+  '/flock.js': 'text/javascript; charset=utf-8', '/fonts/newsreader.woff2': 'font/woff2', '/fonts/hanken-grotesk.woff2': 'font/woff2',
+}
 const MAX_BODY = 10_000
 
 const view = (world: World, role: Role) => {
   return {
   firm: world.firm.firm, today: world.firm.today, people: world.firm.people,
-  brief: morningBrief(world, role), queue: queueFor(world, role), otherCount: queueFor(world, role === 'advisor' ? 'paraplanner' : 'advisor').length,
-  meetings: world.firm.meetings.map((m) => ({ ...m, when: `${niceDate(m.date)}, ${niceTime(m.time)}`, name: world.firm.households.find((h) => h.id === m.householdId)?.name, booked: world.tools['notetaker.isBooked'](m.id), prep: world.work.get(`PREP-${m.id}`)?.status })),
+  queue: queueFor(world, role), otherCount: queueFor(world, role === 'advisor' ? 'paraplanner' : 'advisor').length,
+  meetings: world.firm.meetings.map((m) => ({ ...m, when: dayAndTime(world, m), name: world.firm.households.find((h) => h.id === m.householdId)?.name, booked: world.tools['notetaker.isBooked'](m.id), prep: world.work.get(`PREP-${m.id}`)?.status })),
   work: [...world.work.values()].map((w) => ({ ...w, steps: w.actions.map(describe), mail: draftMail(world.firm, w) })),
   working: [...world.working], busy: [...world.busy],
   audit: world.audit.entries.slice(-60).reverse(), auditCount: world.audit.entries.length, auditBroken: firstBrokenEntry(world.audit.entries),
@@ -66,7 +69,9 @@ export function createApp(world: World) {
     const url = new URL(req.url ?? '/', 'http://localhost')
     try {
       if (req.method === 'GET' && url.pathname === '/')
-        return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" }).end(page)
+        return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" }).end(page)
+      if (req.method === 'GET' && Object.hasOwn(FILES, url.pathname))
+        return res.writeHead(200, { 'content-type': FILES[url.pathname]! }).end(readFileSync(new URL(`.${url.pathname}`, import.meta.url)))
       if (req.method === 'GET' && url.pathname === '/api/state') return send(200, view(world, roleOf(url.searchParams.get('role'))))
       const name = url.pathname.replace('/api/', '')
       if (req.method === 'POST' && Object.hasOwn(routes, name)) {

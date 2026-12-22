@@ -9,6 +9,7 @@ import { totalOf } from './meeting-prep.ts'
 const LABEL: Record<PlanField, string> = {
   portfolioValue: 'Account total in the plan', annualSaving: 'Yearly savings', annualSpending: 'Yearly spending', retireAge: 'Retirement age',
 }
+const SHORT: Record<PlanField, string> = { portfolioValue: 'Accounts', annualSaving: 'Savings', annualSpending: 'Spending', retireAge: 'Retire at' }
 const unitOf = (f: PlanField) => (f === 'retireAge' ? 'plain' : 'usd') as Figure['unit']
 
 const readNotes = (world: World, meetingId: string) => runAgent(world, 'note-reader', 'Read the meeting notes', (ctx) => {
@@ -36,7 +37,7 @@ const modelPlan = (world: World, hid: string, meetingId: string, items: NoteItem
       if (plan[field] === to.value) return
       const old = from(unitOf(field), plan[field], inPlan(field))
       changes.push({ field, from: plan[field], to: to.value })
-      claims.push({ id: `plan-${field}`, agent: 'plan-modeler', section: 'Plan update', text: `${LABEL[field]}: ${show(old)} to ${show(to)}.`, short: `${LABEL[field]}: ${show(old)} to ${show(to)}`, figures: [old, to], sources: [inPlan(field), why] })
+      claims.push({ id: `plan-${field}`, agent: 'plan-modeler', section: 'Plan update', text: `${LABEL[field]}: ${show(old)} to ${show(to)}.`, short: `${SHORT[field]} ${show(old)} to ${show(to)}`, figures: [old, to], sources: [inPlan(field), why] })
     }
     const accounts = ctx.call('custodian.getAccounts', hid)
     add('portfolioValue', totalOf(hid, accounts, ['equity', 'fixed', 'cash']), { tool: 'custodian.getAccounts', id: hid, path: '0.id' })
@@ -48,7 +49,7 @@ const modelPlan = (world: World, hid: string, meetingId: string, items: NoteItem
     const before = from('pct', ctx.call('planning.run', hid).success, { tool: 'planning.run', id: hid, path: 'success' })
     const run: Source = { tool: 'planning.run', id: hid, path: 'success', changes }
     const after = from('pct', ctx.call('planning.run', hid, changes).success, run)
-    claims.push({ id: 'plan-result', agent: 'plan-modeler', section: 'Plan update', text: `The plan worked in ${show(before)} of model runs. With these changes it works in ${show(after)}.`, short: `The plan now works in ${show(after)} of model runs. It was ${show(before)}`, figures: [before, after], sources: [run] })
+    claims.push({ id: 'plan-result', agent: 'plan-modeler', section: 'Plan update', text: `The plan worked in ${show(before)} of model runs. With these changes it works in ${show(after)}.`, short: `Success ${show(before)} to ${show(after)}`, figures: [before, after], sources: [run] })
     return { claims, changes }
   })
 
