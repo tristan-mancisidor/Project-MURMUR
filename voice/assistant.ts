@@ -26,7 +26,7 @@ export class Assistant {
   #pending = new Map<Role, Pending>()
   constructor(world: World) { this.world = world }
 
-  async hear(raw: string, role: Role): Promise<Reply> {
+  async hear(raw: string, role: Role, onScreen?: string): Promise<Reply> {
     const text = raw.toLowerCase().replaceAll('’', "'").replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim()
     const person = personFor(this.world, role)
     this.world.audit.log(person.name, 'voice', 'said', raw)
@@ -34,7 +34,7 @@ export class Assistant {
     this.#pending.delete(role)
     let reply: Reply
     try {
-      reply = await this.#answer(text, role, pending)
+      reply = await this.#answer(text, role, pending, onScreen)
     } catch (e) {
       reply = { say: (e as Error).message }
     }
@@ -42,7 +42,7 @@ export class Assistant {
     return reply
   }
 
-  async #answer(text: string, role: Role, pending?: Pending): Promise<Reply> {
+  async #answer(text: string, role: Role, pending?: Pending, onScreen?: string): Promise<Reply> {
     const w = this.world
     if (/^(yes )?confirm$/.test(text)) {
       if (!pending) return { say: 'There is nothing to confirm.' }
@@ -53,7 +53,7 @@ export class Assistant {
 
     if (/^(please |ok |okay )?(approve|sign)\b/.test(text)) {
       if (NEGATIVE.test(text)) return { say: 'Okay. Nothing was signed.' }
-      const work = this.#find(text, (x) => x.status === (role === 'paraplanner' ? 'needs paraplanner' : 'needs advisor'))
+      const work = this.#find(text, (x) => x.status === (role === 'paraplanner' ? 'needs paraplanner' : 'needs advisor'), onScreen)
       if (typeof work === 'string') return { say: work }
       this.#pending.set(role, { workId: work.id, version: work.version })
       return { open: work.id, say: `${work.title}, version ${work.version}. ${this.#readBack(work, role)} Say “confirm” to sign.` }
@@ -70,15 +70,15 @@ export class Assistant {
     }
     const drop = /^(drop|remove) (item|line) (\d+)\b/.exec(text)
     if (drop) {
-      const work = this.#find(text, (x) => x.status !== 'released')
+      const work = this.#find(text, (x) => x.status !== 'released', onScreen)
       if (typeof work === 'string') return { say: work }
       const line = work.letter.lines[Number(drop[3]) - 1]
       if (!line) return { say: `The email has no line ${drop[3]}.` }
       const next = await editLetter(w, work.id, work.version, role, { drop: line.id })
       return { open: next.id, say: `I removed “${line.text}”. This is now version ${next.version}, so it needs both sign-offs again.` }
     }
-    if (/what do i have|what's in|read me|tell me about/.test(text) && this.#household(text)) {
-      const work = this.#find(text, () => true)
+    if (/what do i have|what's in|read me|tell me about/.test(text) && (this.#household(text) || (onScreen && /\b(this|it)\b/.test(text)))) {
+      const work = this.#find(text, () => true, onScreen)
       if (typeof work === 'string') return { say: work }
       return { open: work.id, say: this.#summary(work) }
     }
@@ -113,9 +113,13 @@ export class Assistant {
   }
 
   /** Finds the one piece of work a sentence means, or returns a question. It never guesses between two. */
-  #find(text: string, ok: (w: Work) => boolean): Work | string {
+  #find(text: string, ok: (w: Work) => boolean, onScreen?: string): Work | string {
     const h = this.#household(text)
-    if (!h) return 'Which client?'
+    if (!h) {
+      // “Sign it” means the card on the screen. Signing still needs the read-back.
+      const shown = onScreen && /\b(this|it|line|item)\b/.test(text) ? this.world.work.get(onScreen) : undefined
+      return shown && ok(shown) ? shown : 'Which client?'
+    }
     const kind = KIND_WORDS.find(([re]) => re.test(text))?.[1]
     const fits = [...this.world.work.values()].filter((x) => x.householdId === h.id && ok(x) && (!kind || x.kind === kind))
     if (fits.length > 1) return `${h.name} has ${fits.length}: ${fits.map((x) => x.title).join(', ')}. Which one?`

@@ -17,8 +17,8 @@ export function watch(world: World) {
   return runAgent(world, 'watcher', 'Look for things that need a person', (ctx) => {
     const today = world.firm.today
     const year = Number(today.slice(0, 4))
-    const suggest = (id: string, householdId: string, text: string, action: Suggestion['action']) => {
-      if (!world.suggestions.some((s) => s.id === id)) world.suggestions.push({ id, householdId, text, action, status: 'open' })
+    const suggest = (id: string, householdId: string, text: string, action: Suggestion['action'], role: Role = 'paraplanner') => {
+      if (!world.suggestions.some((s) => s.id === id)) world.suggestions.push({ id, householdId, text, action, for: role, status: 'open' })
     }
     const task = (title: string, days: number) => ({ type: 'task' as const, title, due: addDays(today, days) })
 
@@ -41,7 +41,7 @@ export function watch(world: World) {
       }
       for (const m of ctx.call('custodian.getMovements', id))
         if (m.amount >= BIG_MOVE && daysBetween(m.date, today) <= RECENT_DAYS)
-          suggest(`cash-${m.id}`, id, `${h.name} has a big cash move: $${m.amount.toLocaleString('en-US')} on ${niceDate(m.date)}. Plan a call about it.`, task(`Call ${h.name} about the new cash`, 2))
+          suggest(`cash-${m.id}`, id, `${h.name} has a big cash move: $${m.amount.toLocaleString('en-US')} on ${niceDate(m.date)}. Plan a call about it.`, task(`Call ${h.name} about the new cash`, 2), 'advisor')
       for (const a of ctx.call('custodian.getAccounts', id)) {
         const rmd = rmdFor(h, a, rules, year)
         const waiting = requests.some((r) => (r.ask.type === 'rmd' || r.ask.type === 'qcd') && r.ask.accountId === a.id)
@@ -53,7 +53,7 @@ export function watch(world: World) {
       for (const p of h.members) {
         const birthday = `${year}${p.born.slice(4)}`
         const days = daysBetween(today, birthday)
-        if (days >= 0 && days <= BIRTHDAY_DAYS) suggest(`birthday-${p.id}`, id, `${p.first} ${p.last} has a birthday on ${niceDate(birthday)}. Send a card.`, task(`Send ${p.first} a birthday card`, Math.max(days - 2, 0)))
+        if (days >= 0 && days <= BIRTHDAY_DAYS) suggest(`birthday-${p.id}`, id, `${p.first}’s birthday is ${niceDate(birthday)}. Send a card?`, task(`Send ${p.first} a birthday card`, Math.max(days - 2, 0)), 'advisor')
       }
     }
   })

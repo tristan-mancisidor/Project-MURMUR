@@ -11,20 +11,19 @@ import { Assistant } from '../voice/assistant.ts'
 import { start } from '../workflows/index.ts'
 import { holdMeeting } from '../workflows/meeting-followup.ts'
 import { confirmCallBack, runServiceSwarm } from '../workflows/service-requests.ts'
-import { answerSuggestion, morningBrief, watch } from '../workflows/watch.ts'
+import { catchUp, overnight } from '../workflows/catch-up.ts'
+import { queueFor } from '../workflows/queue.ts'
+import { answerSuggestion, morningBrief } from '../workflows/watch.ts'
 
 const page = readFileSync(new URL('./index.html', import.meta.url))
 const MAX_BODY = 10_000
 
 const view = (world: World, role: Role) => {
-  const waiting = (id: string) => ['blocked', `needs ${role}`].includes(world.work.get(id)?.status ?? '')
   return {
   firm: world.firm.firm, today: world.firm.today, people: world.firm.people,
-  brief: morningBrief(world, role),
-  meetings: world.firm.meetings.map((m) => ({ ...m, when: `${niceDate(m.date)}, ${niceTime(m.time)}`, name: world.firm.households.find((h) => h.id === m.householdId)?.name, booked: world.tools['notetaker.isBooked'](m.id) })),
-  openRequests: world.firm.requests.filter((r) => !r.done && !world.work.has(`REQ-${r.id}`)).length,
+  brief: morningBrief(world, role), queue: queueFor(world, role), otherCount: queueFor(world, role === 'advisor' ? 'paraplanner' : 'advisor').length,
+  meetings: world.firm.meetings.map((m) => ({ ...m, when: `${niceDate(m.date)}, ${niceTime(m.time)}`, name: world.firm.households.find((h) => h.id === m.householdId)?.name, booked: world.tools['notetaker.isBooked'](m.id), prep: world.work.get(`PREP-${m.id}`)?.status })),
   work: [...world.work.values()].map((w) => ({ ...w, steps: w.actions.map(describe), mail: draftMail(world.firm, w) })),
-  checkIns: world.checkIns.filter((c) => c.for === role && waiting(c.workId)).slice(-2).reverse(),
   working: [...world.working], busy: [...world.busy],
   audit: world.audit.entries.slice(-60).reverse(), auditCount: world.audit.entries.length, auditBroken: firstBrokenEntry(world.audit.entries),
   }
@@ -44,14 +43,14 @@ const roleOf = (v: unknown): Role => {
 export function createApp(world: World) {
   const assistant = new Assistant(world)
   const routes: Record<string, (b: Body, role: Role) => unknown> = {
-    say: (b, role) => assistant.hear(text(b, 'text'), role),
+    say: (b, role) => assistant.hear(text(b, 'text'), role, typeof b.onScreen === 'string' ? b.onScreen : undefined),
     start: (b) => {
       const kind = text(b, 'kind')
       if (kind !== 'prep' && kind !== 'followup' && kind !== 'service' && kind !== 'onboarding') throw new Error('Unknown kind of work')
       return start(world, kind, text(b, 'ref'))
     },
     swarm: () => runServiceSwarm(world),
-    hold: async (b) => { holdMeeting(world, text(b, 'id')); await watch(world) },
+    hold: async (b) => { holdMeeting(world, text(b, 'id')) },
     callback: (b, role) => confirmCallBack(world, text(b, 'id'), role),
     approve: (b, role) => approve(world, text(b, 'id'), Number(b.version), role),
     edit: (b, role) => editLetter(world, text(b, 'id'), Number(b.version), role, {
@@ -79,7 +78,10 @@ export function createApp(world: World) {
           if (raw.length > MAX_BODY) return send(413, { error: 'Too long.' })
         }
         const body = JSON.parse(raw) as Body
-        return send(200, await routes[name]!(body, roleOf(body.role)))
+        const out = await routes[name]!(body, roleOf(body.role))
+        // Signed work can create new work. The agents draft it without being asked.
+        await catchUp(world)
+        return send(200, out)
       }
       return send(404, { error: 'Not found' })
     } catch (e) {
@@ -91,8 +93,9 @@ export function createApp(world: World) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   mkdirSync(new URL('../audit/', import.meta.url), { recursive: true })
   const auditFile = `audit/run-${new Date().toISOString().replace(/[:.]/g, '-')}.jsonl`
-  const world = createWorld({ auditFile: fileURLToPath(new URL(`../${auditFile}`, import.meta.url)), stepDelayMs: 500 })
-  await watch(world)
+  const world = createWorld({ auditFile: fileURLToPath(new URL(`../${auditFile}`, import.meta.url)) })
+  await overnight(world)
+  world.stepDelayMs = 200
   const port = Number(process.env.PORT ?? 4173)
   createApp(world).listen(port, 'localhost', () => console.log(`Open http://localhost:${port}\nAction log: ${auditFile}`))
 }

@@ -4,7 +4,7 @@ A proof of concept. Teams of agents do the clicking at a wealth management firm.
 
 A murmuration is a flock of starlings that moves as one. A murmur is a quiet voice. This project has both: a swarm, and a way to talk to it.
 
-![The review screen with an open client follow-up](docs/screen.png)
+![The advisor’s screen. It asks one question: send the agenda for today at 2:00 PM?](docs/screen.png)
 
 **Everything here is fake.** The firm, the clients, the money and the outside tools are all made up. Nothing connects to a real system. This is not financial, tax or legal advice.
 
@@ -19,12 +19,19 @@ npm run demo     # the whole day in the terminal
 npm test
 ```
 
-On the review screen, try this:
+The screen opens at 8 AM on a fake day. The agents already worked overnight.
 
-1. Type or say: “Prepare the Alder meeting.”
-2. Sign as the paraplanner. Switch to the advisor at the top right, and sign again.
-3. Click **Play meeting**. Then say: “Draft the follow-up for today’s review.”
-4. Click **Start all client requests**. One of them is a trap.
+1. You are the advisor. Read the first card, then click **Yes, send it**.
+2. Next to the Alder meeting, click **Play meeting**. The agents read the notes and draft the follow-up.
+3. Switch to **Paraplanner** at the top right. The first card is a trap.
+4. Click **Talk**, or type: “Sign it.” Then: “Confirm.”
+
+## Who uses it
+
+- **The paraplanner** checks each draft first.
+- **The advisor** gives the final yes.
+
+Nobody has to tell the agents to start. They draft what they can, then bring each person one short question at a time. The details stay one click away.
 
 ## What the agents do
 
@@ -34,7 +41,7 @@ On the review screen, try this:
 | After the meeting | Agents read the notes, try the plan changes in the planning tool, and draft a client report, an email, tasks and new requests. |
 | Client service | Each open request gets its own clerk, all at once: address, beneficiaries, required withdrawals, gifts and money moves. |
 | New clients | An agent gathers the paperwork and fills each account form. |
-| Proactive | A watcher writes the morning brief. It suggests tasks for deadlines, big deposits, missing forms and birthdays. |
+| Proactive | A watcher writes the morning brief. It spots deadlines, big deposits, missing forms and birthdays. Then the agents start each draft without being asked. |
 | Voice | Ask, start, edit and sign by voice. Signing needs a read-back and the word “confirm”. |
 
 ```mermaid

@@ -14,28 +14,29 @@ const fillForm = (world: World, requestId: string) => runAgent(world, 'form-cler
   const accounts = ctx.call('custodian.getAccounts', h.id)
   const claims: Claim[] = []
   const at = (path: string): Source => ({ tool: 'crm.getRequest', id: r.id, path })
-  const add = (id: string, text: string, sources: Source[], figures: Figure[] = [], client?: string) =>
-    claims.push({ id, agent: 'form-clerk', section: 'Request', text, figures, sources, ...(client && { client }) })
+  const add = (id: string, text: string, sources: Source[], figures: Figure[] = [], client?: string, short?: string) =>
+    claims.push({ id, agent: 'form-clerk', section: 'Request', text, figures, sources, ...(client && { client }), ...(short && { short }) })
   const account = (id: string) => {
     const a = accounts.find((x) => x.id === id)
     if (!a) throw new Error(`${h.name} has no account ${id}`)
     return a
   }
-  add('req', `Came in ${niceDate(r.received)} by ${r.channel}.${r.calledBack ? ' A person called the client to confirm.' : ''}`, [at('channel')])
+  add('req', `Came in ${niceDate(r.received)} by ${r.channel}.${r.calledBack ? ' A person called the client to confirm.' : ''}`, [at('channel')], [], undefined,
+    `Asked on ${niceDate(r.received)} by ${r.channel}${r.calledBack ? '. A person called to confirm' : ''}`)
 
   const ask = r.ask
   switch (ask.type) {
     case 'address':
-      add('req-address', `New address: ${ask.address}. Old address: ${h.address}.`, [at('ask.address')], [], 'We updated your mailing address')
+      add('req-address', `New address: ${ask.address}. Old address: ${h.address}.`, [at('ask.address')], [], 'We updated your mailing address', `New address: ${ask.address}`)
       return { claims, form: { type: 'address', address: ask.address } }
     case 'beneficiary': {
       const shares = ask.people.map((p, i) => from('pct', p.share, at(`ask.people.${i}.share`)))
-      add('req-people', `${account(ask.accountId).name}: ${ask.people.map((p, i) => `${p.name} ${show(shares[i]!)}`).join(', ')}.`, [at('ask.accountId')], shares, `We updated the beneficiaries on your ${account(ask.accountId).name}`)
+      add('req-people', `${account(ask.accountId).name}: ${ask.people.map((p, i) => `${p.name} ${show(shares[i]!)}`).join(', ')}.`, [at('ask.accountId')], shares, `We updated the beneficiaries on your ${account(ask.accountId).name}`, `For ${account(ask.accountId).name}`)
       return { claims, form: { type: 'beneficiary', accountId: ask.accountId, people: ask.people } }
     }
     case 'move': {
       const amount = from('usd', ask.amount, at('ask.amount'))
-      add('req-move', `Move ${show(amount)} from ${account(ask.accountId).name} to the bank ending ${ask.bankLast4}.`, [at('ask.bankLast4')], [amount], 'We sent the money you asked for to your bank')
+      add('req-move', `Move ${show(amount)} from ${account(ask.accountId).name} to the bank ending ${ask.bankLast4}.`, [at('ask.bankLast4')], [amount], 'We sent the money you asked for to your bank', `From ${account(ask.accountId).name}`)
       return { claims, form: { type: 'distribution', reason: 'move', accountId: ask.accountId, amount: ask.amount, to: `bank ending ${ask.bankLast4}` } }
     }
     case 'rmd':
@@ -48,7 +49,7 @@ const fillForm = (world: World, requestId: string) => runAgent(world, 'form-cler
         ask.type === 'qcd' ? `We sent the gift from your IRA to ${to}` : 'We sent the rest of this year’s required IRA withdrawal to your bank')
       const cash = from('usd', a.cash, { tool: 'custodian.getAccounts', id: h.id, path: `#${a.id}.cash` })
       const after = derive('usd', 'subtract', [cash, rmd.left])
-      add('req-cash', `Cash in the account: ${show(cash)}. After this: ${show(after)}.`, [at('ask.accountId')], [cash, after])
+      add('req-cash', `Cash in the account: ${show(cash)}. After this: ${show(after)}.`, [at('ask.accountId')], [cash, after], undefined, `${show(after)} of cash stays in ${a.name}`)
       return { claims, form: { type: 'distribution', reason: ask.type, accountId: a.id, amount: rmd.left.value, to } }
     }
   }

@@ -8,66 +8,61 @@
  --bg:light-dark(#e9eeee,#121a1c);--sheet:light-dark(#fff,#1b2528);--ink:light-dark(#16282d,#e3ebeb);--soft:light-dark(#55686c,#9fb0b2);
  --line:light-dark(#cfd9d9,#324145);--go:light-dark(#0b5c66,#6fc6cf);--onGo:light-dark(#fff,#0d1b1e);--stop:light-dark(#a3341c,#f0977f);--stopBg:light-dark(#fbece7,#3a221c);--tint:light-dark(#dfeceb,#233538)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul{list-style:none}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:5px 12px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:10px 22px}
 button:hover{border-color:var(--go)}button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+:focus-visible{outline:2px solid var(--go);outline-offset:3px}
 .go{background:var(--go);color:var(--onGo);border-color:var(--go);font-weight:600}
-.plain{border:0;background:none;padding:2px 6px;color:var(--soft)}
-header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 24px;flex-wrap:wrap}
-header b{letter-spacing:.02em}header span{color:var(--soft)}
-.roles{display:flex;gap:4px}.roles [aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
-main{display:grid;grid-template-columns:330px minmax(0,1fr) 270px;gap:24px;padding:4px 24px 0;min-height:0}
-#left{padding-left:10px;margin-left:-10px}main>*{overflow:auto;padding-bottom:24px;min-width:0}
-h1{font-size:25px;line-height:1.2;font-weight:600;margin-bottom:6px}
-h2{font-size:14px;font-weight:600;margin:22px 0 6px;color:var(--soft)}
-.meet{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center}
-.pick{display:block;width:100%;text-align:left;border-radius:6px;border:0;background:none;padding:7px 10px;margin-left:-10px}
-.pick:hover,.pick[aria-current=true]{background:var(--tint)}
-.pick small{display:block;color:var(--soft)}.stop{color:var(--stop)!important}
-.sug{padding:8px 0;border-bottom:1px solid var(--line)}.sug div{display:flex;gap:4px;margin-top:4px}.sug button{padding:2px 10px;font-size:14px}
-.sheet{background:var(--sheet);border-radius:4px;padding:32px 40px;max-width:820px;margin:0 auto}
-.sheet h1{font-size:28px}.sheet .meta{color:var(--soft)}
-.sheet h2{color:var(--ink);font-size:16px;margin:26px 0 4px}
-.claim{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:16px;padding:7px 0;border-top:1px solid var(--line)}
-.claim small{color:var(--soft);text-align:right}
-.private{background:var(--tint);border-radius:4px;padding:0 6px;font-size:13px;white-space:nowrap}
-.alert{background:var(--stopBg);color:var(--stop);border-radius:6px;padding:12px 16px;margin-top:18px}
-.alert button{margin-top:8px;color:var(--ink)}
-.mail{border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin-top:8px}
-.mail ol{padding-left:22px;margin:10px 0}.mail li{padding:2px 0}
-.add{display:flex;gap:8px;margin:8px 0 12px}.add input{flex:1;min-width:0}
-input{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
-.signs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px}
-.signs div{border-top:1.5px solid var(--ink);padding-top:6px;position:relative}
-.signs .ink{position:absolute;bottom:100%;left:4px;font:italic 25px/1.2 "Snell Roundhand","Segoe Script",Georgia,serif;color:var(--go)}
-.signs small{color:var(--soft);display:block}
-.empty{max-width:46ch;margin:12vh auto 0;text-align:center;color:var(--soft)}.empty h1{color:var(--ink)}
-.log{font-size:13px}.log li{padding:4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.log b{font-weight:600}.log .denied,.log .problem{color:var(--stop)}
-.now li{padding:3px 0}.now li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--go);margin-right:8px;animation:p 1s infinite alternate}
-@keyframes p{to{opacity:.25}}@media(prefers-reduced-motion:reduce){.now li::before{animation:none}}
-footer{border-top:1px solid var(--line);background:var(--sheet);padding:12px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
-footer p{grid-column:1/-1;min-height:1.5em;max-width:110ch}
-#mic[aria-pressed=true]{background:var(--stop);color:var(--sheet)}
-@media(max-width:1050px){body{height:auto;display:block}main{grid-template-columns:minmax(0,1fr);padding:0 16px}main>*{overflow:visible}.sheet{padding:22px 18px}.claim{grid-template-columns:minmax(0,1fr)}.claim small{text-align:left}footer{position:sticky;bottom:0;padding:12px 16px}header{padding:12px 16px}}
+.plain{border:0;background:none;color:var(--soft);padding:10px 14px}.plain:hover{color:var(--ink);text-decoration:underline}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;font-size:15px}
+.roles{display:flex}.roles button{padding:6px 14px;border:0;background:none;color:var(--soft)}.roles [aria-pressed=true]{color:var(--ink);background:var(--sheet)}
+main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:5vh 24px 32px}
+.hello{font-size:20px;color:var(--soft);margin-bottom:22px}
+.card{background:var(--sheet);border-radius:22px;padding:38px 42px 30px}
+.card .client{color:var(--go);font-weight:600}
+.card h1{font-size:33px;line-height:1.2;font-weight:600;margin:4px 0 20px;text-wrap:balance;letter-spacing:-.01em}
+.card li{padding:9px 0;border-top:1px solid var(--line)}
+.card .note{color:var(--soft);font-size:15px;margin-top:14px}
+.acts{display:flex;gap:8px;align-items:center;margin-top:26px;flex-wrap:wrap}.acts .go{padding:13px 32px;font-size:18px}.acts .plain:last-child{margin-left:auto}
+.call .client{color:var(--stop)}.call .go{background:var(--stop);border-color:var(--stop);color:var(--sheet)}
+.more{color:var(--soft);font-size:15px;margin:16px 4px 0}
+.day{margin-top:44px}.day h2{font-size:15px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.day li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.day small{color:var(--soft);font-size:15px}.day button{padding:4px 14px;font-size:15px}
+footer{position:sticky;bottom:0;background:var(--bg);padding:10px 24px 20px}
+footer>*{max-width:632px;margin:0 auto}
+#reply{padding:0 6px 10px;min-height:0}#reply:empty{display:none}
+.ask{display:flex;gap:8px;background:var(--sheet);border-radius:999px;padding:6px;border:1px solid var(--line)}
+.ask input{flex:1;min-width:0;border:0;background:none;padding:6px 14px;outline:0}.ask:focus-within{border-color:var(--go)}
+#mic[aria-pressed=true]{background:var(--stop);border-color:var(--stop);color:var(--sheet)}
+dialog{border:0;border-radius:18px;background:var(--sheet);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:88dvh;padding:30px 36px;font-size:16px}
+dialog::backdrop{background:#0b1719aa}
+dialog h1{font-size:25px;font-weight:600;padding-right:90px}dialog h2{font-size:16px;font-weight:600;margin:24px 0 4px}
+dialog .close{position:sticky;top:0;float:right;padding:6px 16px;z-index:1}
+dialog .meta,dialog small{color:var(--soft)}
+.claim{padding:8px 0;border-top:1px solid var(--line)}
+.private{background:var(--tint);border-radius:4px;padding:0 6px;font-size:14px}
+.mail{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:8px}.mail ol{padding-left:22px;margin:10px 0}.mail button{padding:2px 8px;font-size:14px}
+.add{display:flex;gap:8px;margin:8px 0 12px}.add input{flex:1;min-width:0;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.log{font-size:14px}.log li{padding:4px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.log .denied,.log .problem,.stop{color:var(--stop)}
+@media(max-width:600px){header{padding:14px 16px}header .firm{display:none}main{padding:2vh 14px 24px}.card{padding:26px 22px 22px}.card h1{font-size:27px}dialog{padding:22px 18px}.day li{grid-template-columns:1fr auto}.day li small{grid-column:1}.day li button,.day li .state{grid-column:2;grid-row:1/3}footer{padding:10px 14px 14px}}
 </style>
-<header><div><b>MURMUR</b> <span id="firm"></span></div><div class="roles" id="roles" role="group" aria-label="Who you are"></div></header>
-<main>
-  <section id="left" aria-label="Your day"></section>
-  <section id="mid" aria-label="Open work"></section>
-  <aside id="right" aria-label="Agent activity"></aside>
-</main>
+<header><div><b>MURMUR</b> <span class="firm" id="firm"></span></div><div class="roles" id="roles" role="group" aria-label="Who you are"></div></header>
+<main id="home"></main>
 <footer>
   <p id="reply" aria-live="polite"></p>
-  <button id="mic" aria-pressed="false">Talk</button>
-  <input id="say" aria-label="Ask or tell the agents" placeholder="What do I have for the Alder meeting?" autocomplete="off">
-  <button id="send" class="go">Send</button>
+  <div class="ask"><button id="mic" aria-pressed="false">Talk</button>
+  <input id="say" aria-label="Ask or tell the agents" placeholder="Or type here" autocomplete="off">
+  <button id="send" class="plain">Send</button></div>
 </footer>
+<dialog id="more" aria-label="Details"></dialog>
 <script>
 const $ = (id) => document.getElementById(id)
-let role = 'paraplanner', open = null, shown = null, state, typing = ''
+let role = 'advisor', state, dialog = null, typing = '', busy = false
+/** Cards the person put off. They go to the back of the line. */
+const later = []
 
 // All text goes in as text nodes, never as HTML.
 function el(tag, props = {}, ...kids) {
@@ -78,104 +73,103 @@ function el(tag, props = {}, ...kids) {
     else if (k === 'disabled') n.disabled = v
     else n.setAttribute(k, v)
   }
-  n.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false))
+  n.append(...kids.flat(3).filter((k) => k !== null && k !== undefined && k !== false && k !== 0))
   return n
 }
 const reply = (t) => { $('reply').textContent = t }
+const first = (r) => state.people.find((p) => p.role === r).name.split(' ')[0]
 
 async function load() {
-  const r = await fetch('/api/state?role=' + role)
-  state = await r.json()
+  state = await (await fetch('/api/state?role=' + role)).json()
   draw()
 }
-async function act(name, body = {}) {
-  const poll = setInterval(() => load().catch(() => {}), 300)
-  document.body.toggleAttribute('data-wait', true)
+async function act(name, body = {}, done) {
+  if (busy) return null
+  busy = true; draw()
   try {
     const r = await fetch('/api/' + name, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, role }) })
     const out = await r.json()
     if (!r.ok) { reply(out.error); return null }
-    if (out.open) open = out.open
-    else if (out.letter) open = out.id
+    if (done) reply(done)
     return out
   } catch { reply('The server is not running. Start it again, then reload this page.'); return null }
-  finally { clearInterval(poll); document.body.toggleAttribute('data-wait', false); await load().catch(() => {}) }
+  finally { busy = false; await load().catch(() => {}) }
 }
 
+const line = () => [...state.queue].sort((a, b) => later.indexOf(a.id) - later.indexOf(b.id))
 function draw() {
-  $('firm').textContent = `${state.firm}, ${new Date(state.today + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`
-  $('roles').replaceChildren(...state.people.map((p) => el('button', { 'aria-pressed': p.role === role, on: () => { role = p.role; reply(''); load() } }, `${p.name}, ${p.role}`)))
-  drawLeft(); drawRight()
-  const box = document.activeElement?.id === 'addLine'
-  drawMid()
-  if (box) $('addLine')?.focus()
+  $('firm').textContent = state.firm
+  $('roles').replaceChildren(...[...state.people].reverse().map((p) => el('button', { 'aria-pressed': p.role === role, title: p.name, on: () => { role = p.role; reply(''); load() } }, p.role === 'advisor' ? 'Advisor' : 'Paraplanner')))
+  const queue = line()
+  $('home').replaceChildren(
+    el('p', { class: 'hello' }, `Good morning, ${first(role)}. ${queue.length ? `${queue.length} ${queue.length === 1 ? 'thing needs' : 'things need'} you.` : 'Nothing needs you.'}`),
+    queue[0] ? card(queue[0], queue.length) : allDone(), day())
+  if (dialog) drawDialog()
 }
 
-const STATUS = { 'needs paraplanner': 'Paraplanner to review', 'needs advisor': 'Advisor to sign', released: 'Released', blocked: 'Stopped, needs a person' }
-function pick(w) {
-  return el('button', { class: 'pick', 'aria-current': w.id === open, on: () => { open = w.id; typing = ''; draw() } }, w.title, el('small', { class: w.status === 'blocked' ? 'stop' : undefined }, STATUS[w.status]))
+function card(c, count) {
+  const w = c.work
+  const next = () => { later.splice(0, later.length, ...later.filter((x) => x !== c.id), c.id); reply(''); draw() }
+  const main = {
+    sign: () => el('button', { class: 'go', disabled: busy, on: () => act('approve', { id: w.id, version: w.version }, role === 'advisor' ? 'Done. It is on its way.' : `Signed. ${first('advisor')} gets it next.`) }, role === 'advisor' ? 'Yes, send it' : 'Looks right'),
+    call: () => el('button', { class: 'go', disabled: busy, on: () => act('callback', { id: w.ref }, 'Thank you. The agents drafted it again.') }, 'I called. It is real'),
+    redo: () => el('button', { class: 'go', disabled: busy, on: () => act('start', { kind: w.kind, ref: w.ref }) }, 'Try again'),
+    suggestion: () => el('button', { class: 'go', disabled: busy, on: () => act('suggestion', { id: c.id, accept: true }, 'Added to your tasks.') }, 'Yes'),
+  }[c.type]()
+  return el('div', {}, el('article', { class: 'card ' + c.type },
+    el('p', { class: 'client' }, c.client), el('h1', {}, c.question),
+    c.points.length && el('ul', {}, c.points.map((p) => el('li', {}, p))),
+    c.note && el('p', { class: 'note' }, c.note),
+    el('div', { class: 'acts' }, main,
+      c.type === 'suggestion' ? el('button', { class: 'plain', disabled: busy, on: () => act('suggestion', { id: c.id, accept: false }) }, 'No') : count > 1 && el('button', { class: 'plain', on: next }, 'Later'),
+      w && el('button', { class: 'plain', on: () => show(w.id) }, 'See details'))),
+    count > 1 && el('p', { class: 'more' }, `${count - 1} more after this`))
 }
-function drawLeft() {
-  const b = state.brief
-  const order = ['blocked', role === 'advisor' ? 'needs advisor' : 'needs paraplanner', role === 'advisor' ? 'needs paraplanner' : 'needs advisor', 'released']
-  const work = [...state.work].sort((x, y) => order.indexOf(x.status) - order.indexOf(y.status))
-  $('left').replaceChildren(
-    el('h1', {}, b.hello),
-    el('p', {}, `${b.ready.length} ready for you. ${b.stopped.length} stopped. ${b.late.length} late.`),
-    state.checkIns.length && el('h2', {}, 'Check-ins'), ...state.checkIns.map((c) => el('button', { class: 'pick', on: () => { open = c.workId; draw() } }, c.text)),
-    el('h2', {}, 'Meetings'),
-    ...state.meetings.map((m) => el('div', { class: 'meet' }, el('span', {}, `${m.name}, ${m.when}`),
-      m.held ? el('small', {}, 'Held') : m.booked ? el('button', { on: () => act('hold', { id: m.id }) }, 'Play meeting') : null)),
-    work.length && el('h2', {}, 'Work'), ...work.map(pick),
-    b.late.length && el('h2', {}, 'Late'), ...b.late.map((t) => el('p', {}, t)),
-    el('h2', {}, `Suggested (${b.suggestions.length})`),
-    state.openRequests > 1 && el('button', { class: 'go', disabled: state.busy.length > 0, on: () => act('swarm') }, `Start all ${state.openRequests} client requests`),
-    ...b.suggestions.map((s, i) => el('div', { class: 'sug' }, `${i + 1}. ${s.text}`, el('div', {},
-      el('button', { on: () => act('suggestion', { id: s.id, accept: true }) }, 'Accept'),
-      el('button', { class: 'plain', on: () => act('suggestion', { id: s.id, accept: false }) }, 'Dismiss')))),
-  )
-  for (const n of [...$('left').childNodes]) if (n.nodeType === 3) n.remove()
+function allDone() {
+  const other = role === 'advisor' ? 'paraplanner' : 'advisor'
+  return el('article', { class: 'card' }, el('h1', {}, 'You are all caught up.'),
+    el('p', {}, state.otherCount ? `${first(other)} has ${state.otherCount} to look at.` : 'The agents will tell you when something comes up.'),
+    state.otherCount && el('div', { class: 'acts' }, el('button', { on: () => { role = other; reply(''); load() } }, `Switch to ${first(other)}`)))
+}
+function day() {
+  const STATE = { released: 'Ready', 'needs advisor': `With ${first('advisor')}`, 'needs paraplanner': `With ${first('paraplanner')}`, blocked: 'Stopped' }
+  return el('section', { class: 'day' }, el('h2', {}, 'Meetings'), el('ul', {}, state.meetings.map((m) => el('li', {}, el('span', {}, m.name), el('small', {}, m.when),
+    m.booked && !m.held ? el('button', { disabled: busy, title: 'Demo: pretend the meeting happened', on: () => act('hold', { id: m.id }, `The meeting is over. The agents drafted the follow-up. ${first('paraplanner')} looks at it first.`) }, 'Play meeting') : el('small', { class: 'state' }, m.held ? 'Done' : STATE[m.prep] ?? 'Not started')))),
+    el('button', { class: 'plain', style: 'margin-left:-14px', on: () => show('log') }, 'See what the agents did'))
 }
 
-function drawMid() {
-  const w = state.work.find((x) => x.id === open)
-  if (!w) return $('mid').replaceChildren(el('div', { class: 'empty' }, el('h1', {}, 'Nothing open yet'), el('p', {}, 'Accept a suggestion on the left, or ask for a meeting packet below. The agents draft it. You review and sign.')))
-  if (shown !== w.id) { shown = w.id; typing = ''; requestAnimationFrame(() => { $('mid').scrollTop = 0; if (innerWidth <= 1050) $('mid').scrollIntoView() }) }
-  const busy = state.busy.includes(w.id), closed = w.status === 'released' || busy
-  const signed = { paraplanner: ['needs advisor', 'released'].includes(w.status), advisor: w.status === 'released' }
+function show(what) { dialog = what; typing = ''; drawDialog(); if (!$('more').open) $('more').showModal(); $('more').scrollTop = 0 }
+$('more').onclose = () => { dialog = null }
+function drawDialog() {
+  const typed = document.activeElement?.id === 'addLine'
+  const close = el('button', { class: 'close', on: () => $('more').close() }, 'Close')
+  $('more').replaceChildren(close, ...(dialog === 'log' ? logView() : workView(state.work.find((x) => x.id === dialog))))
+  if (typed) $('addLine')?.focus()
+}
+const logView = () => [el('h1', {}, 'What the agents did'),
+  el('p', { class: state.auditBroken ? 'stop' : 'meta' }, `${state.auditCount} steps. ${state.auditBroken ? `Entry ${state.auditBroken} was changed.` : 'The log check passed.'} Newest first.`),
+  el('ul', { class: 'log' }, state.audit.map((e) => el('li', { class: e.action === 'problem found' ? 'problem' : e.kind }, el('b', {}, e.actor), ` ${e.action} ${e.detail}`)))]
+
+function workView(w) {
+  const closed = w.status === 'released' || busy
   const caught = w.rounds.slice(0, -1).flat().length
   const problems = w.status === 'blocked' ? w.rounds.at(-1) : []
-  const bank = problems.some((p) => /phone number on file/.test(p.message))
-  const myTurn = w.status === 'needs ' + role
-  $('mid').replaceChildren(el('article', { class: 'sheet' },
-    el('h1', {}, w.title),
-    el('p', { class: 'meta' }, `Version ${w.version}. ${busy ? 'The agents are working on it.' : STATUS[w.status] + '.'}${caught ? ` The checkers caught ${caught} problem${caught > 1 ? 's' : ''}, and the writer fixed ${caught > 1 ? 'them' : 'it'}.` : ''}`),
-    problems.length ? el('div', { class: 'alert' }, ...problems.map((p) => el('p', {}, p.message)),
-      el('button', { disabled: busy, on: () => bank ? act('callback', { id: w.ref }) : act('start', { kind: w.kind, ref: w.ref }) }, bank ? 'I called the client. It is real' : 'Draft it again')) : null,
-    ...['What changed', 'Fix first', 'Request', 'Talk about', 'Plan update', 'Snapshot'].flatMap((s) => {
-      const claims = w.claims.filter((c) => c.section === s)
-      return claims.length ? [el('h2', {}, s), ...claims.map((c) => el('div', { class: 'claim' }, el('span', {}, c.text, ' ', c.internal && el('span', { class: 'private' }, 'Private')), el('small', { title: c.sources.map((x) => `${x.tool} ${x.id} ${x.path}`).join('\n') }, c.agent)))] : []
-    }),
-    w.report ? [el('h2', {}, 'Report for the client vault'), el('div', { class: 'mail' }, el('b', {}, w.report.title), ...w.report.lines.map((l) => el('p', {}, l.text)))] : null,
+  const input = el('input', { id: 'addLine', placeholder: 'Add a line', 'aria-label': 'Add a line to the email', on: (e) => { typing = e.target.value } })
+  input.value = typing
+  return [el('h1', {}, w.title),
+    caught && el('p', { class: 'meta' }, `The checkers caught ${caught} problem${caught > 1 ? 's' : ''}. The writer fixed ${caught > 1 ? 'them' : 'it'}.`),
+    problems.map((p) => el('p', { class: 'stop' }, p.message)),
     el('h2', {}, 'Client email'),
-    el('div', { class: 'mail' }, el('p', { class: 'meta' }, 'To ' + w.mail.to.join(', ')), el('b', {}, w.letter.subject), el('p', {}, w.letter.intro),
-      el('ol', {}, ...w.letter.lines.map((l) => el('li', {}, l.text, ' ', !closed && el('button', { class: 'plain', 'aria-label': 'Remove: ' + l.text, on: () => act('edit', { id: w.id, version: w.version, drop: l.id }) }, 'Remove')))),
-      !closed && el('div', { class: 'add' }, (() => { const i = el('input', { id: 'addLine', placeholder: 'Add a line', 'aria-label': 'Add a line to the email', on: (e) => { typing = e.target.value } }); i.value = typing; return i })(),
-        el('button', { on: async () => { if (typing.trim() && await act('edit', { id: w.id, version: w.version, add: typing })) { typing = ''; draw() } } }, 'Add')),
-      el('p', {}, w.letter.closing), el('p', { class: 'meta' }, w.letter.disclosure)),
-    el('h2', {}, w.status === 'released' ? 'Done' : 'After both people sign'), el('ul', {}, ...w.steps.map((s) => el('li', {}, s))),
-    el('div', { class: 'signs' }, ...state.people.map((p) => el('div', {}, signed[p.role] && el('span', { class: 'ink' }, p.name), `${p.name}`, el('small', {}, p.role),
-      p.role === role && myTurn ? el('button', { class: 'go', disabled: busy, on: () => act('approve', { id: w.id, version: w.version }) }, role === 'advisor' ? 'Sign and release' : 'Sign') : null))),
-  ))
-}
-
-function drawRight() {
-  $('right').replaceChildren(
-    el('h2', { style: 'margin-top:8px' }, 'Agents at work'),
-    state.working.length ? el('ul', { class: 'now' }, ...state.working.map((n) => el('li', {}, n))) : el('p', {}, 'All quiet.'),
-    el('h2', {}, `Action log (${state.auditCount})`),
-    el('p', { class: state.auditBroken ? 'stop' : undefined }, state.auditBroken ? `Entry ${state.auditBroken} was changed.` : 'The log is whole.'),
-    el('ul', { class: 'log' }, ...state.audit.map((e) => el('li', { class: e.action === 'problem found' ? 'problem' : e.kind }, el('b', {}, e.actor), ` ${e.action} ${e.detail}`))))
+    el('div', { class: 'mail' }, el('b', {}, w.letter.subject), el('p', {}, w.letter.intro),
+      el('ol', {}, w.letter.lines.map((l) => el('li', {}, l.text, ' ', !closed && el('button', { class: 'plain', 'aria-label': 'Remove: ' + l.text, on: () => act('edit', { id: w.id, version: w.version, drop: l.id }, 'Changed. Both people must sign the new version.') }, 'Remove')))),
+      !closed && el('div', { class: 'add' }, input, el('button', { on: async () => { if (typing.trim() && await act('edit', { id: w.id, version: w.version, add: typing }, 'Changed. Both people must sign the new version.')) { typing = ''; drawDialog() } } }, 'Add')),
+      el('p', {}, w.letter.closing), el('p', { class: 'meta' }, w.letter.disclosure), el('p', { class: 'meta' }, 'To ' + w.mail.to.join(', '))),
+    w.report && [el('h2', {}, 'Report for the client vault'), el('div', { class: 'mail' }, el('b', {}, w.report.title), w.report.lines.map((l) => el('p', {}, l.text)))],
+    el('h2', {}, w.status === 'released' ? 'What happened' : 'What happens after both people sign'), el('ul', {}, w.steps.map((s) => el('li', {}, s))),
+    ['Fix first', 'Talk about', 'What changed', 'Request', 'Plan update', 'Snapshot'].map((s) => {
+      const claims = w.claims.filter((c) => c.section === s)
+      return claims.length ? [el('h2', {}, s), claims.map((c) => el('p', { class: 'claim', title: `Found by ${c.agent} in ${c.sources.map((x) => `${x.tool} ${x.path}`).join(', ')}` }, c.text, ' ', c.internal && el('span', { class: 'private' }, 'Private')))] : null
+    })].flat(3).filter(Boolean)
 }
 
 let aloud = false
@@ -183,9 +177,11 @@ async function say(text) {
   if (!text.trim()) return
   $('say').value = ''
   reply('Working on it.')
-  const out = await act('say', { text })
+  const out = await act('say', { text, onScreen: dialog && dialog !== 'log' ? dialog : line()[0]?.work?.id })
   if (!out) return
   reply(out.say)
+  // Bring the card they talk about to the front.
+  if (out.open && state.queue.some((c) => c.id === out.open)) { later.splice(0, later.length, ...state.queue.map((c) => c.id).filter((id) => id !== out.open)); draw() }
   if (aloud && 'speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(out.say)) }
 }
 $('send').onclick = () => say($('say').value)
@@ -196,7 +192,7 @@ if (Rec) {
   $('mic').onclick = () => { aloud = true; window.speechSynthesis?.cancel(); try { rec.start(); $('mic').setAttribute('aria-pressed', true); $('mic').textContent = 'Listening' } catch { /* It is already listening. */ } }
   rec.onresult = (e) => say(e.results[0][0].transcript)
   rec.onend = () => { $('mic').setAttribute('aria-pressed', false); $('mic').textContent = 'Talk' }
-  rec.onerror = (e) => reply(e.error === 'not-allowed' ? 'The browser blocked the microphone. You can type instead.' : 'I did not hear that. Try again, or type.')
+  rec.onerror = (e) => reply(e.error === 'not-allowed' ? 'The browser blocked the microphone. You can type instead.' : e.error === 'network' || e.error === 'service-not-allowed' ? 'This browser cannot turn speech into text. Use Chrome or Safari, or type instead.' : 'I did not hear that. Try again, or type.')
 } else { $('mic').disabled = true; $('mic').title = 'This browser cannot listen. Type instead.' }
 load().catch(() => reply('The server is not running.'))
 </script>

@@ -37,7 +37,7 @@ export function checkNumbers(work: Work, ctx: AgentContext): Finding[] {
       try { there = read(s) } catch { there = undefined }
       if (there === undefined) fail(c.id, `The source ${s.tool} ${s.id} ${s.path} does not exist.`)
     }
-    checkText(c.id, c.text, c.figures)
+    checkText(c.id, `${c.text} ${c.short ?? ''}`, c.figures)
   }
   for (const [i, line] of (work.report?.lines ?? []).entries()) checkText(`report-${i + 1}`, line.text, line.figures)
 

@@ -19,3 +19,5 @@ Fake-data demo of agent teams at a wealth management firm. Read README.md first.
 - Voice signing always takes two turns.
 - No runtime dependencies. Node runs the TypeScript as it is, so use only syntax that Node can strip.
 - `data/firm.json` fixes today as 2026-11-17.
+- The home screen shows one card at a time: one question, three facts at most, one main button. Put anything else behind "See details".
+- Agents may draft without being asked. They may never release without both sign-offs.

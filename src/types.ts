@@ -80,6 +80,8 @@ export type Claim = {
   agent: string
   section: 'Snapshot' | 'What changed' | 'Talk about' | 'Fix first' | 'Request' | 'Plan update'
   text: string
+  /** One short line for the home screen. The tester checks its numbers too. */
+  short?: string
   figures: Figure[]
   sources: Source[]
   /** Words a client could read. The letter uses these. */
@@ -114,7 +116,7 @@ export type Work = {
 }
 
 export type Suggestion = {
-  id: string; householdId: string; text: string
+  id: string; householdId: string; text: string; for: Role
   action: { type: 'start'; kind: WorkKind; ref: string } | { type: 'task'; title: string; due: string }
   status: 'open' | 'accepted' | 'dismissed'
 }
